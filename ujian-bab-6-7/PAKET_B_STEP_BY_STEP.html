@@ -3,12 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Panduan Step-by-Step Paket B — Ujian Praktik DevSecOps</title>
+<title>Panduan Step-by-Step & Analisis Mendalam — Paket B</title>
 <style>
   :root { --bg:#f8fafc; --surface:#fff; --border:#e2e8f0; --text:#0f172a; --accent:#1d4ed8; --accent-soft:#eff6ff; }
   * { box-sizing:border-box; }
   html { scroll-behavior:smooth; }
-  body { font-family:'Plus Jakarta Sans','Segoe UI',system-ui,sans-serif; line-height:1.65; color:var(--text); background:var(--bg); margin:0; }
+  body { font-family:'Plus Jakarta Sans','Segoe UI',system-ui,sans-serif; line-height:1.68; color:var(--text); background:var(--bg); margin:0; }
   .topbar { position:sticky; top:0; z-index:50; background:rgba(15,23,42,.96); backdrop-filter:blur(8px); color:#fff; padding:10px 20px; border-bottom:1px solid #334155; display:flex; flex-wrap:wrap; gap:8px; align-items:center; justify-content:space-between; }
   .topbar-title { font-weight:700; font-size:14px; }
   .nav-links { display:flex; flex-wrap:wrap; gap:6px; }
@@ -16,8 +16,8 @@
   .nav-links a:hover { background:#2563eb; border-color:#60a5fa; color:#fff; }
   .nav-links a.trans { background:#431407; border-color:#c2410c; color:#fed7aa; }
   .nav-links a.trans:hover { background:#ea580c; color:#fff; }
-  .container { max-width:980px; margin:24px auto 60px; background:var(--surface); padding:36px 42px; border-radius:12px; border:1px solid var(--border); box-shadow:0 4px 16px rgba(15,23,42,.05); }
-  h1 { font-size:22px; margin-top:34px; padding:10px 14px; background:#0f172a; color:#f8fafc; border-radius:8px; scroll-margin-top:70px; }
+  .container { max-width:1000px; margin:24px auto 60px; background:var(--surface); padding:36px 44px; border-radius:12px; border:1px solid var(--border); box-shadow:0 4px 16px rgba(15,23,42,.05); }
+  h1 { font-size:21px; margin-top:34px; padding:10px 14px; background:#0f172a; color:#f8fafc; border-radius:8px; scroll-margin-top:70px; }
   h1:first-of-type { margin-top:0; background:transparent; color:#0f172a; padding:0 0 12px 0; border-bottom:3px solid var(--accent); border-radius:0; font-size:24px; }
   h2 { font-size:18px; margin-top:28px; padding:9px 14px; background:var(--accent-soft); border-left:4px solid var(--accent); border-radius:0 8px 8px 0; color:#1e3a8a; scroll-margin-top:70px; }
   h3 { font-size:15.5px; color:#0369a1; margin-top:20px; }
@@ -31,7 +31,7 @@
   pre code { background:transparent; color:#7dd3fc; border:none; padding:0; font-size:12.8px; }
   .copy-btn { position:absolute; top:8px; right:8px; background:#1e293b; color:#cbd5e1; border:1px solid #475569; border-radius:5px; padding:3px 8px; font-size:11px; cursor:pointer; }
   .copy-btn:hover { background:#2563eb; color:#fff; border-color:#60a5fa; }
-  blockquote { margin:12px 0; padding:11px 16px; background:#f0fdf4; border-left:4px solid #16a34a; border-radius:0 8px 8px 0; color:#14532d; }
+  blockquote { margin:12px 0; padding:12px 16px; background:#f0fdf4; border-left:4px solid #16a34a; border-radius:0 8px 8px 0; color:#14532d; }
   ul, ol { padding-left:22px; }
   li { margin-bottom:6px; }
   hr { border:none; border-top:1px solid var(--border); margin:28px 0; }
@@ -39,7 +39,7 @@
 </head>
 <body>
   <div class="topbar">
-    <div class="topbar-title">Panduan Step-by-Step — Paket B</div>
+    <div class="topbar-title">Panduan Mendalam — Paket B</div>
     <div class="nav-links">
       <a href="#tahap-0-persiapan-netralisasi-lingkungan-sebelum-mulai-ujian">Tahap 0</a>
       <a href="#soal-2-verifikasi-record-dan-jsonb">Soal 2</a>
@@ -52,7 +52,7 @@
       <a href="#tahap-4-penutup-merapikan-lingkungan-setelah-selesai-sesi">Cleanup</a>
     </div>
   </div>
-  <div class="container"><h1 id="panduan-step-by-step-lengkap-paket-b-ujian-praktik-devsecops">PANDUAN STEP-BY-STEP LENGKAP — PAKET B (UJIAN PRAKTIK DEVSECOPS)</h1>
+  <div class="container"><h1 id="panduan-step-by-step-analisis-mendalam-paket-b-ujian-praktik-devsecops">PANDUAN STEP-BY-STEP &amp; ANALISIS MENDALAM — PAKET B (UJIAN PRAKTIK DEVSECOPS)</h1>
 <p><strong>Cakupan Paket B (5 Soal • ±25 Menit):</strong>
 * <strong>Bab 6 (Centralized Logging):</strong> Soal <strong>2</strong> (Verifikasi Record &amp; JSONB) &amp; Soal <strong>6</strong> (Monitoring Collector)
 * <strong>Bab 7 (Monitoring Resource):</strong> Soal <strong>11</strong> (Arsitektur &amp; Exposure Stack) &amp; Soal <strong>16</strong> (Load Test &amp; Denominator CPU)
@@ -68,7 +68,7 @@
 [TRANSISI 1] Matikan bab-6 (docker compose down) ──► Masuk folder bab-7 ──► docker compose up -d
     │
     ▼
-[TAHAP 2] Di folder bab-7 ──► Demo SOAL 11 &amp; SOAL 16 (Load Test 2 menit)
+[TAHAP 2] Di folder bab-7 ──► Demo SOAL 11 &amp; SOAL 16 (Load Test + Grafana Explore 2 menit)
     │
     ▼
 [TRANSISI 2] Matikan bab-7 (docker compose down) ──► Kembali ke bab-6 ──► docker compose up -d
@@ -80,24 +80,20 @@
 [TAHAP 4] Reset mode insiden ke none &amp; cleanup (docker compose down)
 </code></pre>
 <blockquote>
-<p><strong>Catatan Terminal:</strong> Semua perintah di bawah dirancang untuk <strong>Command Prompt (CMD)</strong> di Windows dan sudah diverifikasi langsung pada lingkungan lab Anda. Jika memakai <strong>PowerShell</strong>, cukup tambahkan tanda <code>&amp;</code> di depan path <code>"C:\Program Files\Git\bin\bash.exe"</code>.</p>
+<p><strong>Catatan Terminal:</strong> Seluruh perintah di bawah sudah diverifikasi langsung pada <strong>Command Prompt (CMD)</strong> Windows Anda. Jika memakai <strong>PowerShell</strong>, cukup tambahkan <code>&amp;</code> di depan <code>"C:\Program Files\Git\bin\bash.exe"</code>.</p>
 </blockquote>
 <hr />
 <h1 id="tahap-0-persiapan-netralisasi-lingkungan-sebelum-mulai-ujian">TAHAP 0: Persiapan &amp; Netralisasi Lingkungan (Sebelum Mulai Ujian)</h1>
-<p>Sebelum demonstrasi dimulai, matikan stack lain yang mungkin masih menyala (terutama <code>bab-8</code> yang memakai port <code>5000</code> dan <code>bab-7</code> yang memakai port <code>5432</code>) agar tidak terjadi error <code>port is already allocated</code>.</p>
-<pre><code class="language-cmd">:: 1. Matikan Bab 8 (jika sedang menyala, agar port 5000 bebas untuk Bab 7 nanti)
+<p>Sebelum demonstrasi dimulai, matikan stack lain yang mungkin masih menyala—khususnya <code>bab-8</code> (yang memakai port <code>5000</code> untuk private registry, sehingga bisa membuat <code>flask-app</code> di <code>bab-7</code> bentrok port <code>5000</code>) dan <code>bab-7</code> (yang memakai port <code>5432</code> PostgreSQL).</p>
+<pre><code class="language-cmd">:: 1. Matikan Bab 8 (agar port 5000 bebas untuk flask-app di Bab 7 nanti)
 cd &quot;C:\Users\Lenovo\Downloads\kuliah pens\FILE TUGAS\Rincian Tugas\SEMESTER 5\Workshop DevOps\new\bab-8&quot;
 docker compose down
 
 :: 2. Matikan Bab 7 (agar bersih sebelum mulai dari Bab 6)
-cd &quot;C:\Users\Lenovo\Downloads\kuliah pens\FILE TUGAS\Rincian Tugas\SEMESTER 5\Workshop DevOps\new\bab-7&quot;
-docker compose --profile load down
-
-:: 3. Matikan Bab 6 (jika sebelumnya sempat menyala, agar mulai benar-benar bersih)
-cd &quot;C:\Users\Lenovo\Downloads\kuliah pens\FILE TUGAS\Rincian Tugas\SEMESTER 5\Workshop DevOps\new\bab-6&quot;
+cd &quot;..\bab-7&quot;
 docker compose down
 
-:: 4. Pastikan tidak ada container yang masih berjalan
+:: 3. Verifikasi tidak ada container yang masih berjalan
 docker ps
 </code></pre>
 <hr />
@@ -122,34 +118,42 @@ docker compose exec -T log-db psql -U log_admin -d logdb -c &quot;SELECT tag, co
 :: Langkah 2.2 — Buktikan tipe data kolom 'data' adalah JSONB
 docker compose exec -T log-db psql -U log_admin -d logdb -c &quot;SELECT pg_typeof(data), count(*) FROM logs.fluentbit GROUP BY pg_typeof(data);&quot;
 
-:: Langkah 2.3 — Tunjukkan struktur 1 record JSONB secara rapi (letak container_name, source, dan log)
-docker compose exec -T log-db psql -U log_admin -d logdb -c &quot;SELECT tag, time, jsonb_pretty(data) FROM logs.fluentbit WHERE tag LIKE 'pmb.%' ORDER BY time DESC LIMIT 1;&quot;
-
-:: Langkah 2.4 (Bonus — contoh record JSON aplikasi yang memuat severity &amp; request_id)
-docker compose exec -T log-db psql -U log_admin -d logdb -c &quot;SELECT tag, time, jsonb_pretty(data) FROM logs.fluentbit WHERE left(ltrim(data-&gt;&gt;'log'), 1) = '{' ORDER BY time DESC LIMIT 1;&quot;
-
-:: Langkah 2.5 (Bonus sesuai bab-06-cs.md — cek view logs.recent_logs)
-docker compose exec -T log-db psql -U log_admin -d logdb -c &quot;SELECT * FROM logs.recent_logs LIMIT 5;&quot;
+:: Langkah 2.3 — Tampilkan 1 record JSONB utuh dengan format rapi (pretty-print)
+docker compose exec -T log-db psql -U log_admin -d logdb -c &quot;SELECT id, tag, time, jsonb_pretty(data) FROM logs.fluentbit WHERE tag LIKE 'pmb.%' ORDER BY id DESC LIMIT 1;&quot;
 </code></pre>
+<h3 id="bedah-anatomi-perintah-skema-bila-penguji-bertanya-detail">🔍 Bedah Anatomi Perintah &amp; Skema (Bila Penguji Bertanya Detail)</h3>
+<ul>
+<li><strong><code>docker compose exec -T log-db</code></strong>: Flag <code>-T</code> mematikan alokasi pseudo-TTY agar output tabel <code>psql</code> mengalir bersih tanpa error TTY di Windows/script.</li>
+<li><strong>Struktur tabel <code>logs.fluentbit</code></strong>: Memiliki 4 kolom utama — <code>id</code> (<code>BIGSERIAL PRIMARY KEY</code>), <code>tag</code> (<code>VARCHAR</code>), <code>time</code> (<code>TIMESTAMP</code>), dan <code>data</code> (<code>JSONB</code>). Plugin <code>pgsql</code> Fluent Bit 4.2 secara otomatis menulis 3 nilai utama (<code>tag</code>, <code>time</code>, <code>data</code>) ke tabel pada schema yang ditentukan oleh <code>search_path</code> role <code>fluentbit_writer</code> (<code>logs</code>).</li>
+<li><strong>Fungsi <code>pg_typeof(data)</code></strong>: Fungsi sistem PostgreSQL untuk menginspeksi tipe data fisik aktual sebuah kolom per baris—membuktikan kolom <code>data</code> benar-benar <code>jsonb</code>, bukan <code>text</code> atau <code>json</code> biasa.</li>
+</ul>
 <h3 id="yang-ditunjukkan-ke-penguji">👁️ Yang Ditunjukkan ke Penguji</h3>
 <ol>
-<li>Output <code>Langkah 2.1</code> menampilkan distribusi log dari ketiga service (<code>pmb.pmb-lab-registration-api-1</code>, <code>pmb.pmb-lab-auth-service-1</code>, <code>pmb.pmb-lab-verification-worker-1</code>).</li>
-<li>Output <code>Langkah 2.2</code> menampilkan <strong><code>pg_typeof = jsonb</code></strong> dengan jumlah total seluruh baris log.</li>
-<li>Output <code>Langkah 2.3</code> memperlihatkan isi objek JSONB:</li>
-<li><code>container_name</code> dan <code>source</code> (<code>stdout</code> / <code>stderr</code>) disimpan sebagai <strong>key di root JSONB</strong> (<code>data-&gt;&gt;'container_name'</code>, <code>data-&gt;&gt;'source'</code>) yang ditambahkan otomatis oleh Docker fluentd logging driver.</li>
-<li><strong>Isi log aplikasi</strong> disimpan di dalam key <strong><code>data-&gt;&gt;'log'</code></strong> (berupa string JSON terstruktur dari aplikasi, seperti <code>service</code>, <code>severity</code>, <code>event</code>, <code>request_id</code>).</li>
+<li><strong>Distribusi Tag (<code>Langkah 2.1</code>):</strong> Terlihat log masuk dari ketiga service aplikasi (<code>pmb.pmb-lab-registration-api-1</code>, <code>pmb.pmb-lab-auth-service-1</code>, <code>pmb.pmb-lab-verification-worker-1</code>), yang diberi pola tag <code>pmb.{{.Name}}</code> di <code>compose.yaml</code>.</li>
+<li><strong>Tipe Data (<code>Langkah 2.2</code>):</strong> Hasil <code>pg_typeof</code> adalah <strong><code>jsonb</code></strong> untuk seluruh baris record.</li>
+<li><strong>Posisi Field di Dalam JSONB (<code>Langkah 2.3</code>):</strong></li>
+<li><strong>Metadata container (ditambahkan otomatis oleh Docker Engine <code>fluentd</code> logging driver)</strong> tersimpan langsung di <strong>root JSONB</strong>:<ul>
+<li><code>data-&gt;&gt;'container_name'</code> (nama container dengan awalan <code>/</code>, misal <code>/pmb-lab-registration-api-1</code>)</li>
+<li><code>data-&gt;&gt;'container_id'</code> (ID hash 64 karakter container)</li>
+<li><code>data-&gt;&gt;'source'</code> (stream asal: <code>stdout</code> atau <code>stderr</code>)</li>
+</ul>
+</li>
+<li><strong>Isi log aplikasi asli</strong> tersimpan di dalam key <strong><code>data-&gt;&gt;'log'</code></strong> berupa string teks/JSON yang dicetak proses aplikasi (berisi <code>timestamp</code>, <code>service</code>, <code>severity</code>, <code>event</code>, <code>request_id</code>, dll.).</li>
 </ol>
-<h3 id="penjelasan-ringkas-kata-kata-anda">🗣️ Penjelasan Ringkas (Kata-kata Anda)</h3>
+<h3 id="penjelasan-mendalam-kata-kata-anda">🗣️ Penjelasan Mendalam (Kata-kata Anda)</h3>
 <blockquote>
-<p>"Seluruh record dari Fluent Bit masuk ke tabel <code>logs.fluentbit</code> dengan kolom <code>tag</code>, <code>time</code>, dan <code>data</code> bertipe <strong>JSONB</strong> (<em>Binary JSON</em>). Metadata runtime Docker seperti <code>container_name</code>, <code>container_id</code>, dan <code>source</code> disimpan langsung pada root JSONB, sedangkan isi pesan yang dicetak aplikasi ke <code>stdout</code>/<code>stderr</code> tersimpan pada field <code>log</code> (<code>data-&gt;&gt;'log'</code>). Format JSONB dipilih agar skema log tetap fleksibel lintas service namun tetap dapat diindeks cepat menggunakan GIN index."</p>
+<p>"Pada arsitektur centralized logging ini, Docker Engine membungkus setiap baris <code>stdout</code>/<code>stderr</code> container menjadi objek JSON bermetadata (<code>container_name</code>, <code>container_id</code>, <code>source</code>, <code>log</code>), lalu Fluent Bit menyimpannya ke PostgreSQL pada kolom <code>data</code> bertipe <strong>JSONB</strong> (<em>Binary JSON</em>). Berbeda dari tipe <code>JSON</code> biasa yang menyimpan teks mentah, <code>JSONB</code> langsung menguraikan struktur JSON menjadi representasi biner terindeks saat proses <code>INSERT</code>. Keuntungannya: kita tetap mendapat fleksibilitas <em>schema-less</em> (tiap microservice boleh punya atribut tambahan berbeda seperti <code>attempt</code> atau <code>error_code</code> tanpa perlu <code>ALTER TABLE</code>), namun tetap mampu melakukan pencarian cepat menggunakan <strong>GIN Index</strong> (<code>USING GIN(data)</code>)."</p>
 </blockquote>
 <h3 id="pertanyaan-lanjutan-resmi-dari-soal">❓ Pertanyaan Lanjutan (Resmi dari Soal)</h3>
 <ul>
 <li><strong>Tanya:</strong> <em>Bagaimana membuat <code>severity</code> bisa di-query sebagai field tersendiri?</em></li>
-<li><strong>Jawaban:</strong> Ada 3 cara (dari tingkat query hingga skema tabel):</li>
-<li><strong>Ekstraksi di Query / View:</strong> Mem-parsing string JSON <code>log</code> menjadi JSONB lalu mengekstrak field-nya: <code>((data-&gt;&gt;'log')::jsonb)-&gt;&gt;'severity'</code> (atau bila sudah di-parse Fluent Bit menjadi top-level: <code>data-&gt;&gt;'severity'</code>).</li>
-<li><strong>Di Pipeline Fluent Bit:</strong> Menambahkan <code>[PARSER]</code> berformat <code>json</code> dan <code>[FILTER] parser</code> dengan <code>Key_Name log</code> serta <code>Reserve_Data On</code>, sehingga atribut <code>severity</code> langsung naik ke level root kolom <code>data</code>.</li>
-<li><strong>Generated Column + B-Tree Index di PostgreSQL (Paling Optimal untuk Query Berulang):</strong>
+<li><strong>Jawaban Mendalam (3 Lapisan Arsitektur):</strong></li>
+<li><strong>Lapisan Query / View (Paling Cepat Tanpa Ubah Pipeline):</strong>
+     Karena aplikasi menulis JSON di dalam string <code>data-&gt;&gt;'log'</code>, kita buat <code>VIEW</code> atau CTE yang mem-filter baris JSON (<code>left(ltrim(data-&gt;&gt;'log'),1)='{'</code>) lalu meng-cast <code>(data-&gt;&gt;'log')::jsonb -&gt;&gt; 'severity'</code>.</li>
+<li><strong>Lapisan Collector Fluent Bit (Rekomendasi Ingestion Pipeline):</strong>
+     Menambahkan <code>[PARSER]</code> JSON (<code>Format json</code>) dan <code>[FILTER] parser</code> dengan <code>Key_Name log</code>, <code>Parser json</code>, dan <code>Reserve_Data On</code> di <code>fluent-bit.conf</code>. Dengan begitu, sebelum dikirim ke PostgreSQL, field <code>severity</code> sudah diangkat menjadi key top-level di dalam kolom <code>data</code> sehingga query cukup <code>data-&gt;&gt;'severity'</code>.</li>
+<li><strong>Lapisan Skema Database — Generated Column + B-Tree Index (Paling Optimal untuk Query Berulang &amp; Dashboard):</strong>
+     Menambahkan kolom turunan otomatis (<code>GENERATED ALWAYS AS ... STORED</code>) di tabel <code>logs.fluentbit</code> dan memasang B-Tree Index pada kolom tersebut:
      <code>sql
      ALTER TABLE logs.fluentbit
        ADD COLUMN severity TEXT GENERATED ALWAYS AS (
@@ -157,87 +161,94 @@ docker compose exec -T log-db psql -U log_admin -d logdb -c &quot;SELECT * FROM 
               THEN ((data-&gt;&gt;'log')::jsonb)-&gt;&gt;'severity'
               ELSE data-&gt;&gt;'severity' END
        ) STORED;
-     CREATE INDEX idx_fb_severity ON logs.fluentbit(severity);</code></li>
+     CREATE INDEX idx_fb_severity ON logs.fluentbit(severity);</code>
+     Dengan B-Tree index pada kolom tersendiri, query <code>WHERE severity = 'ERROR'</code> jauh lebih cepat dan hemat CPU dibanding mem-parse teks JSON berulang kali.</li>
 </ul>
 <h3 id="kemungkinan-pertanyaan-tambahan-penguji">🎯 Kemungkinan Pertanyaan Tambahan Penguji</h3>
 <ol>
-<li><strong>Apa bedanya tipe data <code>JSON</code> dan <code>JSONB</code> di PostgreSQL?</strong></li>
-<li><code>JSON</code> menyimpan teks mentah apa adanya (insert cepat, tapi query lambat karena harus parsing ulang setiap dibaca dan tidak mendukung indeks GIN penuh). <code>JSONB</code> mem-parsing ke format biner terstruktur saat insert, mendukung indeks <strong>GIN</strong>, dan query jauh lebih cepat.</li>
-<li><strong>Apa perbedaan operator <code>-&gt;</code> dan <code>-&gt;&gt;</code> pada PostgreSQL?</strong></li>
-<li><code>-&gt;</code> mengembalikan nilai bertipe objek/elemen <strong>JSON/JSONB</strong>, sedangkan <code>-&gt;&gt;</code> langsung mengekstraknya sebagai <strong>TEXT</strong> biasa agar bisa dibandingkan dengan <code>=</code>, <code>IN</code>, atau <code>ILIKE</code>.</li>
-<li><strong>Kenapa perlu indeks GIN pada kolom <code>data</code> (<code>USING GIN(data)</code>)?</strong></li>
-<li>Agar pencarian isi payload JSONB (misal operator containment <code>@&gt;</code> atau keberadaan key <code>?</code>) tidak melakukan <em>Sequential Scan</em> ke seluruh tabel saat jumlah log sudah jutaan baris.</li>
+<li><strong>Apa perbedaan teknis <code>JSON</code> vs <code>JSONB</code> di PostgreSQL?</strong></li>
+<li><code>JSON</code> menyimpan string mentah persis karakter demi karakter (termasuk spasi dan key duplikat); proses tulis sedikit lebih cepat, tetapi setiap kali di-query PostgreSQL harus mem-parsing ulang teksnya dan tidak mendukung indeks GIN penuh. <code>JSONB</code> mengubah ke format biner terstruktur saat tulis, menghapus spasi/key duplikat, mendukung indeks <strong>GIN</strong> (operator <code>@&gt;</code>, <code>?</code>, <code>?&amp;</code>, <code>?|</code>), dan jauh lebih cepat untuk analitik.</li>
+<li><strong>Apa bedanya operator <code>-&gt;</code> dan <code>-&gt;&gt;</code> pada PostgreSQL?</strong></li>
+<li><code>-&gt;</code> mengambil elemen dan mengembalikannya masih bertipe <strong><code>json</code>/<code>jsonb</code></strong> (masih terbungkus tanda kutip jika string, dipakai untuk menavigasi objek bersarang). <code>-&gt;&gt;</code> mengekstrak nilainya sebagai tipe <strong><code>text</code></strong> murni sehingga bisa langsung dipakai di <code>WHERE = 'ERROR'</code>, <code>GROUP BY</code>, <code>ILIKE</code>, atau di-cast ke tipe lain (<code>::int</code>, <code>::jsonb</code>).</li>
+<li><strong>Kenapa perlu <code>left(ltrim(data-&gt;&gt;'log'), 1) = '{'</code> saat meng-cast <code>(data-&gt;&gt;'log')::jsonb</code>?</strong></li>
+<li>Karena selain structured JSON log dari aplikasi kita, <code>stdout</code>/<code>stderr</code> container kadang berisi baris teks biasa non-JSON (misal banner startup Gunicorn <code>[INFO] Listening at: http://0.0.0.0:8080</code>). Jika langsung di-cast <code>::jsonb</code> tanpa penyaring, seluruh query akan gagal dengan error <code>invalid input syntax for type json</code>.</li>
+<li><strong>Mengapa kita tetap butuh indeks <code>idx_fb_time</code> (B-Tree pada <code>time</code>) meskipun sudah punya indeks GIN pada <code>data</code>?</strong></li>
+<li>Indeks GIN hanya mempercepat pencarian isi JSON (<code>@&gt;</code>), tidak efektif untuk pengurutan kronologis (<code>ORDER BY time DESC</code>) maupun rentang waktu (<code>WHERE time &gt;= NOW() - INTERVAL '1 hour'</code>). B-Tree pada <code>time</code> wajib ada untuk pencarian berbasis rentang waktu dan kebijakan retensi.</li>
 </ol>
 <hr />
 <h2 id="soal-6-monitoring-collector-fluent-bit">SOAL 6: Monitoring Collector (Fluent Bit)</h2>
 <h3 id="langkah-demonstrasi-jalankan-berurutan-di-folder-bab-6">💻 Langkah Demonstrasi (Jalankan Berurutan di Folder <code>bab-6</code>)</h3>
-<pre><code class="language-cmd">:: Langkah 6.1 — Cek status kesehatan (health) HTTP server internal Fluent Bit
+<pre><code class="language-cmd">:: Langkah 6.1 — Cek endpoint health HTTP server internal Fluent Bit
 curl.exe -fsS http://127.0.0.1:2020/api/v1/health
 
-:: Langkah 6.2 — Ambil metrik internal pipeline Fluent Bit (input &amp; output)
+:: Langkah 6.2 — Ambil metrik internal pipeline Fluent Bit (format mentah JSON)
 curl.exe -fsS http://127.0.0.1:2020/api/v1/metrics
 </code></pre>
-<p><em>(Opsional jika ingin tampilan JSON metrik lebih rapi dibaca di PowerShell):</em></p>
+<p><em>(Opsional: Tampilkan JSON metrik agar lebih rapi berindentasi di PowerShell):</em></p>
 <pre><code class="language-powershell">(Invoke-RestMethod http://127.0.0.1:2020/api/v1/metrics) | ConvertTo-Json -Depth 5
 </code></pre>
+<h3 id="bedah-anatomi-konfigurasi-metrik-port-2020">🔍 Bedah Anatomi Konfigurasi &amp; Metrik Port <code>2020</code></h3>
+<ul>
+<li>Di <code>fluent-bit/fluent-bit.conf</code>, fitur ini aktif berkat konfigurasi <code>[SERVICE]</code>: <code>HTTP_Server On</code>, <code>HTTP_Listen 0.0.0.0</code>, <code>HTTP_Port 2020</code>, serta <code>Health_Check On</code>.</li>
+<li>Flag <code>curl.exe -fsS</code>: <code>-f</code> (<em>fail silently</em> — keluar dengan exit code error jika HTTP &gt;= 400), <code>-s</code> (<em>silent</em> — sembunyikan progress bar), <code>-S</code> (<em>show error</em> — tetap tampilkan pesan error jika gagal).</li>
+</ul>
 <h3 id="yang-ditunjukkan-ke-penguji_1">👁️ Yang Ditunjukkan ke Penguji</h3>
 <ol>
-<li>Endpoint <code>/api/v1/health</code> merespons <strong>HTTP <code>200 OK</code></strong> (sesuai kriteria PASS <code>bab-06-cs.md</code>: HTTP <code>2xx</code>, tanpa error dari <code>curl -fsS</code>) berupa JSON metadata versi <code>{"fluent-bit":{"version":"4.2.8",...}}</code>. <em>(Catatan: di <code>fluent-bit.conf</code> standar <code>bab-06-cs.md</code>, opsi <code>Health_Check On</code> tidak diaktifkan sehingga endpoint membalas info versi; jika <code>Health_Check On</code> + <code>HC_Errors_Count</code> diaktifkan, barulah membalas teks <code>ok</code>/<code>error</code>).</em></li>
-<li>Endpoint <code>/api/v1/metrics</code> mengembalikan objek JSON dengan blok utama:</li>
-<li><strong><code>input</code> (<code>forward.0</code> &amp; <code>storage_backlog.1</code>):</strong><ul>
-<li><code>forward.0.records</code> &amp; <code>bytes</code>: total jumlah baris dan byte log yang berhasil masuk dari Docker logging driver via port <code>24224</code>.</li>
-<li><code>storage_backlog.1.records</code>: jumlah antrean backlog lama dari buffer disk <code>/var/log/flb-storage</code> yang sedang dikirim ulang (<code>0</code> = bersih).</li>
+<li><code>/api/v1/health</code> mengembalikan <strong><code>ok</code></strong> (HTTP 200 OK).</li>
+<li><code>/api/v1/metrics</code> menampilkan dua blok utama:</li>
+<li><strong>Blok <code>input</code> (<code>forward.0</code> — gerbang masuk dari Docker logging driver port <code>24224</code>):</strong><ul>
+<li><code>records</code>: Total akumulasi baris log yang berhasil diterima collector sejak startup.</li>
+<li><code>bytes</code>: Total ukuran byte payload yang diterima.</li>
 </ul>
 </li>
-<li><strong><code>output</code> (<code>pgsql.0</code> &amp; <code>stdout.1</code>):</strong><ul>
-<li><code>pgsql.0.proc_records</code> &amp; <code>proc_bytes</code>: jumlah baris dan byte yang <strong>sukses dikirim dan ditulis</strong> ke PostgreSQL (<code>log-db</code>).</li>
-<li><code>errors</code>: jumlah kegagalan eksekusi output ke PostgreSQL.</li>
-<li><code>retries</code>: jumlah kali Fluent Bit menjadwalkan pengiriman ulang chunk.</li>
-<li><code>retried_records</code>: jumlah baris log yang sempat mengalami pengiriman ulang.</li>
-<li><code>retries_failed</code>: jumlah chunk yang gagal permanen setelah melampaui batas retry.</li>
-<li><code>dropped_records</code>: jumlah log yang <strong>hilang/terbuang permanen</strong> (di sistem sehat nilainya harus <strong><code>0</code></strong>).</li>
-<li><code>stdout.1</code>: jalur output kedua di <code>fluent-bit.conf</code> yang mencetak salinan JSON ke stdout container Fluent Bit untuk observasi praktikum.</li>
+<li><strong>Blok <code>output</code> (<code>pgsql.0</code> — gerbang keluar menuju PostgreSQL <code>log-db:5432</code>):</strong><ul>
+<li><code>proc_records</code> &amp; <code>proc_bytes</code>: Total baris dan byte log yang <strong>sukses ditulis (committed)</strong> ke PostgreSQL.</li>
+<li><code>errors</code>: Jumlah kali transaksi output ke PostgreSQL mengalami kegagalan (misal DB down/timeout/SQL error).</li>
+<li><code>retries</code>: Jumlah penjadwalan pengiriman ulang (<em>retry cycle</em>) oleh engine scheduler Fluent Bit.</li>
+<li><code>retried_records</code>: Jumlah baris log yang sempat gagal lalu dicoba kirim ulang.</li>
+<li><code>retries_failed</code>: Jumlah chunk yang gagal permanen karena melampaui <code>Retry_Limit</code>.</li>
+<li><code>dropped_records</code>: Jumlah baris log yang <strong>hilang permanen</strong> akibat melampaui <code>Retry_Limit</code> atau buffer penuh. Pada pipeline sehat, angkanya <strong>wajib <code>0</code></strong>.</li>
 </ul>
 </li>
 </ol>
-<h3 id="penjelasan-ringkas-kata-kata-anda_1">🗣️ Penjelasan Ringkas (Kata-kata Anda)</h3>
+<h3 id="penjelasan-mendalam-kata-kata-anda_1">🗣️ Penjelasan Mendalam (Kata-kata Anda)</h3>
 <blockquote>
-<p>"Fluent Bit menyediakan HTTP monitoring server bawaan pada port <code>127.0.0.1:2020</code>. Dengan membandingkan <code>input.records</code> terhadap <code>output.proc_records</code>, kita bisa memverifikasi kelengkapan pengiriman secara <em>real-time</em>. Selama <code>dropped_records</code> dan <code>retries_failed</code> bernilai <code>0</code>, pipeline collector terbukti berjalan tanpa kehilangan data."</p>
+<p>"Dalam DevSecOps, sistem observability itu sendiri juga harus dimonitor (<em>monitoring the monitor</em>). Fluent Bit menyediakan REST API internal di <code>127.0.0.1:2020</code>. Dengan membandingkan <strong><code>input.forward.0.records</code></strong> terhadap <strong><code>output.pgsql.0.proc_records</code></strong>, kita mengetahui apakah ada antrean (<em>backlog</em>) yang tertahan di buffer. Selama <code>proc_records</code> mengejar <code>input.records</code> dan <strong><code>dropped_records = 0</code></strong>, artinya seluruh log terkirim utuh. Sebaliknya, kenaikan <code>retries</code> dan <code>errors</code> memberi sinyal dini gangguan di sisi database sebelum data hilang."</p>
 </blockquote>
 <h3 id="pertanyaan-lanjutan-resmi-dari-soal_1">❓ Pertanyaan Lanjutan (Resmi dari Soal)</h3>
 <ul>
 <li><strong>Tanya:</strong> <em>Health OK tetapi tabel tidak bertambah. Metric mana yang Anda lihat pertama kali?</em></li>
-<li><strong>Jawaban:</strong> Pertama bandingkan <strong><code>input.records</code></strong> dengan <strong><code>output.proc_records</code></strong>, lalu cek <strong><code>output.retries</code></strong>, <strong><code>output.errors</code></strong>, dan <strong><code>output.dropped_records</code></strong>:</li>
-<li>Jika <strong><code>input.records</code> tidak bertambah</strong>: masalah ada di <strong>sisi hulu</strong> (container tidak menghasilkan log, Docker driver salah alamat/port <code>24224</code>, atau <code>Match</code> tidak cocok dengan tag).</li>
-<li>Jika <strong><code>input.records</code> bertambah, namun <code>proc_records</code> diam sementara <code>retries</code> / <code>errors</code> terus naik</strong>: Fluent Bit sehat menerima input, tetapi <strong>sisi hilir (PostgreSQL) bermasalah</strong> (DB mati, kredensial/permission salah, tabel tidak ditemukan, atau jaringan <code>logging-net</code> terputus) dan log sedang tertahan di buffer.</li>
-<li>Jika <strong><code>dropped_records</code> naik</strong>: chunk gagal menembus DB hingga batas <code>Retry_Limit</code> terlampaui atau buffer penuh.</li>
+<li><strong>Jawaban Sistematis (Diagnosis Hulu vs Hilir):</strong>
+  Saya langsung membandingkan <strong><code>input.records</code></strong> terhadap <strong><code>output.proc_records</code></strong>, lalu memeriksa <strong><code>output.retries</code></strong>, <strong><code>output.errors</code></strong>, dan <strong><code>output.dropped_records</code></strong>:</li>
+<li><strong>Skenario A — <code>input.records</code> tidak bertambah (diam):</strong> Masalah bukan di PostgreSQL, melainkan di <strong>hulu (sebelum Fluent Bit)</strong>. Periksa apakah container aplikasi masih berjalan/menghasilkan log, apakah Docker <code>fluentd-address</code> benar menunjuk <code>127.0.0.1:24224</code>, atau apakah rule <code>Match</code> pada <code>[OUTPUT]</code> tidak cocok dengan tag log.</li>
+<li><strong>Skenario B — <code>input.records</code> terus naik, tetapi <code>output.proc_records</code> diam sementara <code>output.retries</code> &amp; <code>output.errors</code> naik:</strong> Fluent Bit sehat menerima data, tetapi <strong>sisi hilir (PostgreSQL) bermasalah</strong>—misal <code>log-db</code> mati, password/role salah, izin <code>INSERT</code> dicabut, <code>search_path</code> bukan <code>logs</code>, atau tabel terkunci. Data saat ini masih tertahan di buffer disk <code>/var/log/flb-storage</code>.</li>
+<li><strong>Skenario C — <code>output.dropped_records</code> &amp; <code>retries_failed</code> ikut naik:</strong> Kegagalan output berlangsung melebihi <code>Retry_Limit</code> (atau kuota storage buffer penuh) sehingga log mulai dibuang permanen.</li>
+<li><em>Mengapa <code>/api/v1/health</code> bisa tetap OK pada awalnya?</em> Karena <code>Health_Check</code> Fluent Bit baru berubah menjadi unhealthy (HTTP 500) bila jumlah error/retry failure melampaui ambang <code>HC_Errors_Count</code> / <code>HC_Retry_Failure_Count</code> dalam rentang <code>HC_Period</code> (atau jika <code>Health_Check</code> belum dikonfigurasi ketat).</li>
 </ul>
 <h3 id="kemungkinan-pertanyaan-tambahan-penguji_1">🎯 Kemungkinan Pertanyaan Tambahan Penguji</h3>
 <ol>
-<li><strong>Mengapa port <code>2020</code> hanya di-bind ke <code>127.0.0.1:2020:2020</code>?</strong></li>
-<li>Agar endpoint metrik internal collector hanya dapat diakses secara lokal (prinsip <em>Least Exposure</em>) dan tidak membocorkan informasi operasional ke jaringan eksternal.</li>
-<li><strong>Apakah metrik Fluent Bit ini bisa ditarik oleh Prometheus (Bab 7)?</strong></li>
-<li>Bisa, Fluent Bit menyediakan endpoint format Prometheus native di <code>http://fluent-bit:2020/api/v1/metrics/prometheus</code>.</li>
+<li><strong>Mengapa port <code>2020</code> di-bind ke <code>127.0.0.1:2020:2020</code>, bukan <code>0.0.0.0:2020:2020</code>?</strong></li>
+<li>Menerapkan prinsip <em>Least Exposure</em>: endpoint monitoring internal tidak memiliki autentikasi bawaan; jika dibuka ke <code>0.0.0.0</code>, pihak lain di jaringan LAN bisa memetakan aktivitas trafik dan status kesehatan collector kita.</li>
+<li><strong>Apakah metrik Fluent Bit ini bisa diintegrasikan ke Prometheus (Bab 7)?</strong></li>
+<li>Ya, Fluent Bit menyediakan endpoint eksposur format Prometheus langsung di <code>http://fluent-bit:2020/api/v1/metrics/prometheus</code> (dan <code>/api/v2/metrics/prometheus</code> untuk OpenMetrics), sehingga kita bisa memasang alert Prometheus jika <code>fluentbit_output_dropped_records_total &gt; 0</code>.</li>
+<li><strong>Apa fungsi endpoint <code>/api/v1/storage</code> di Fluent Bit?</strong></li>
+<li>Untuk melihat metrik penggunaan memori dan filesystem buffer chunk (<code>/var/log/flb-storage</code>): berapa banyak chunk yang sedang <code>up</code> (di memori), <code>down</code> (di disk), dan total byte yang tertahan—sangat penting untuk memantau <em>backpressure</em> sebelum menyentuh batas 256 MB.</li>
 </ol>
 <hr />
-<h1 id="transisi-1-matikan-bab-6-masuk-nyalakan-bab-7">TRANSISI 1: Matikan Bab 6 ──► Masuk &amp; Nyalakan Bab 7</h1>
+<h1 id="transisi-1-matikan-bab-6-pindah-nyalakan-bab-7">TRANSISI 1: Matikan Bab 6 ──► Pindah &amp; Nyalakan Bab 7</h1>
 <blockquote>
-<p>⚠️ <strong>Setelah Soal 2 &amp; Soal 6 selesai, matikan dulu seluruh container Bab 6</strong>, baru pindah ke folder <code>bab-7</code> dan nyalakan stack Monitoring.</p>
+<p>⚠️ <strong>WAJIB DILAKUKAN SEBELUM LANJUT KE BAB 7!</strong> Matikan seluruh container Bab 6 terlebih dahulu agar port dan resource bersih, lalu pindah ke folder <code>bab-7</code>.</p>
 </blockquote>
-<pre><code class="language-cmd">:: 1. Pastikan sedang berada di folder bab-6, lalu MATIKAN seluruh container Bab 6
-cd &quot;C:\Users\Lenovo\Downloads\kuliah pens\FILE TUGAS\Rincian Tugas\SEMESTER 5\Workshop DevOps\new\bab-6&quot;
+<pre><code class="language-cmd">:: 1. Pastikan masih di folder bab-6, lalu matikan stack Bab 6
 docker compose down
 
-:: 2. Cek sebentar bahwa container Bab 6 sudah bersih/mati
-docker ps
+:: 2. Pindah ke direktori Bab 7
+cd &quot;..\bab-7&quot;
 
-:: 3. Pindah ke direktori Bab 7
-cd &quot;C:\Users\Lenovo\Downloads\kuliah pens\FILE TUGAS\Rincian Tugas\SEMESTER 5\Workshop DevOps\new\bab-7&quot;
-
-:: 4. Nyalakan seluruh service Bab 7 di background
+:: 3. Nyalakan stack Monitoring Bab 7
 docker compose up -d
 
-:: 5. Tunggu ±10-15 detik, lalu pastikan seluruh 6 container Bab 7 berjalan normal
+:: 4. Tunggu ±10 detik, lalu pastikan seluruh 6 container Bab 7 berjalan normal
 docker compose ps
 </code></pre>
 <p><strong>Pastikan 6 container ini tampil aktif:</strong> <code>prometheus</code>, <code>grafana</code>, <code>node-exporter</code>, <code>cadvisor (healthy)</code>, <code>postgres-db (healthy)</code>, dan <code>flask-app</code>.</p>
@@ -245,48 +256,53 @@ docker compose ps
 <h1 id="tahap-2-bab-7-monitoring-resource-soal-11-soal-16">TAHAP 2: BAB 7 — MONITORING RESOURCE (SOAL 11 &amp; SOAL 16)</h1>
 <h2 id="soal-11-arsitektur-dan-exposure-stack">SOAL 11: Arsitektur dan Exposure Stack</h2>
 <h3 id="langkah-demonstrasi-jalankan-berurutan-di-folder-bab-7">💻 Langkah Demonstrasi (Jalankan Berurutan di Folder <code>bab-7</code>)</h3>
-<pre><code class="language-cmd">:: Langkah 11.1 — Tampilkan seluruh service monitoring &amp; pemetaan port-nya
+<pre><code class="language-cmd">:: Langkah 11.1 — Tampilkan seluruh service monitoring beserta pemetaan port-nya
 docker compose ps
 
-:: Langkah 11.2 — Periksa port yang sedang LISTENING di OS Host Windows
-netstat -ano | findstr &quot;LISTENING&quot; | findstr &quot;9090 3000 5000 8081 9100 5432&quot;
+:: Langkah 11.2 — Periksa port yang sedang LISTENING di OS Host Windows (padanan ss -lntp di Linux)
+netstat -ano | findstr &quot;LISTENING&quot; | findstr &quot;9090 3000 8081 9100 5000 5432&quot;
 
 :: Langkah 11.3 — Tunjukkan konfigurasi scrape target internal Prometheus
 type prometheus\prometheus.yml
 </code></pre>
-<p><em>(Catatan: Jika penguji meminta <code>ss -lntp</code>, itu adalah perintah Linux/WSL; pada Windows CMD/PowerShell padanannya adalah <code>netstat -ano | findstr "LISTENING"</code>).</em></p>
+<h3 id="bedah-anatomi-arsitektur-pull-jaringan">🔍 Bedah Anatomi Arsitektur Pull &amp; Jaringan</h3>
+<ul>
+<li><strong>Model Pull (Scrape):</strong> Berbeda dengan sistem <em>push</em>, Prometheus-lah yang secara aktif menghubungi endpoint HTTP <code>/metrics</code> milik setiap target secara berkala sesuai <code>scrape_interval: 15s</code> dengan batas waktu <code>scrape_timeout</code> lebih pendek dari interval.</li>
+<li><strong>Service Discovery via Embedded DNS Docker:</strong> Semua container di <code>bab-7</code> tergabung ke bridge network <code>monitoring-net</code>. Docker Engine menjalankan DNS server internal (<code>127.0.0.11</code>) yang menerjemahkan nama service (<code>node-exporter</code>, <code>cadvisor</code>, <code>flask-app</code>, <code>postgres-db</code>) menjadi alamat IP internal container secara dinamis.</li>
+</ul>
 <h3 id="yang-ditunjukkan-ke-penguji_2">👁️ Yang Ditunjukkan ke Penguji</h3>
 <ol>
-<li>Pada <code>docker compose ps</code> &amp; <code>netstat</code>:</li>
-<li><strong>Hanya port antarmuka lokal</strong> yang dipublikasikan ke host dengan binding <code>127.0.0.1</code> (<strong>Prometheus <code>127.0.0.1:9090</code></strong>, <strong>Grafana <code>127.0.0.1:3000</code></strong>, dan aplikasi uji <strong><code>127.0.0.1:5000</code></strong>).</li>
-<li><strong><code>node-exporter</code> (<code>9100</code>), <code>cadvisor</code> (<code>8080</code>), dan <code>postgres-db</code> (<code>5432</code>) TIDAK dipublikasikan ke host</strong> (kolom <code>PORTS</code> hanya menampilkan port internal container, tanpa mapping host, dan tidak muncul di <code>netstat</code> host) — menerapkan prinsip <strong>Least Exposure</strong> persis sesuai <code>bab-07-cs.md</code>.</li>
-<li>Pada <code>prometheus\prometheus.yml</code>:</li>
-<li>Tunjukkan bahwa Prometheus menjangkau exporter <strong>bukan lewat IP host</strong>, melainkan lewat <strong>Docker internal DNS pada jaringan bridge <code>monitoring-net</code></strong>:<ul>
-<li><code>node-exporter:9100</code></li>
-<li><code>cadvisor:8080</code></li>
-<li><code>flask-app:5000</code></li>
-</ul>
-</li>
+<li><strong>Analisis Port Exposure (<code>Langkah 11.1</code> &amp; <code>11.2</code>):</strong></li>
+<li>Port antarmuka operator adalah <strong>Prometheus (<code>9090</code>)</strong> dan <strong>Grafana (<code>3000</code>)</strong>.</li>
+<li><strong>Catatan kritis (poin nilai plus!):</strong> Sampaikan secara sadar bahwa pada <code>compose.yaml</code> praktikum lokal ini, port exporter (<code>9100</code> node-exporter, <code>8081</code> cAdvisor) dan DB (<code>5432</code>) masih ter-publish ke host agar mahasiswa mudah mengecek UI cAdvisor di browser. Namun <strong>secara arsitektur aman (sesuai prinsip <em>Least Exposure</em> di cheatsheet)</strong>, exporter dan database <strong>tidak boleh dipublikasikan ke host</strong> (cukup <code>127.0.0.1:9090</code> dan <code>127.0.0.1:3000</code>), karena Prometheus sudah dapat menjangkau semuanya melalui jaringan internal <code>monitoring-net</code>.</li>
+<li><strong>Bukti Scrape Internal (<code>Langkah 11.3</code>):</strong></li>
+<li>Di <code>prometheus\prometheus.yml</code>, seluruh target memakai hostname internal container: <code>node-exporter:9100</code>, <code>cadvisor:8080</code> (bukan <code>8081</code>!), dan <code>flask-app:5000</code>.</li>
 </ol>
-<h3 id="penjelasan-ringkas-kata-kata-anda_2">🗣️ Penjelasan Ringkas (Kata-kata Anda)</h3>
+<h3 id="penjelasan-mendalam-kata-kata-anda_2">🗣️ Penjelasan Mendalam (Kata-kata Anda)</h3>
 <blockquote>
-<p>"Prometheus menggunakan model <strong>Pull (scrape)</strong>: secara berkala tiap <code>15s</code> ia menarik endpoint <code>/metrics</code> dari <code>node-exporter:9100</code>, <code>cadvisor:8080</code>, dan <code>flask-app:5000</code> melalui jaringan internal Docker <code>monitoring-net</code>. Karena komunikasi scrape terjadi sepenuhnya di jaringan internal Docker, endpoint exporter sebenarnya tidak perlu dibuka ke jaringan host—cukup UI Prometheus (<code>127.0.0.1:9090</code>) dan Grafana (<code>127.0.0.1:3000</code>) saja yang dapat diakses operator."</p>
+<p>"Pada stack monitoring ini, Prometheus berperan sebagai scraper dan time-series database yang menarik metrik dari <code>node-exporter:9100</code> (metrik host), <code>cadvisor:8080</code> (metrik container), dan <code>flask-app:5000</code> (metrik aplikasi) sepenuhnya melalui jaringan bridge internal <code>monitoring-net</code> menggunakan DNS internal Docker. Karena endpoint <code>/metrics</code> dapat membocorkan informasi sensitif—seperti versi kernel Linux, daftar filesystem mount, nama container, dan pola beban server—praktik terbaik DevSecOps adalah <strong>tidak memublikasikan port exporter ke host</strong>, dan hanya mengekspos UI Grafana (<code>127.0.0.1:3000</code>) serta Prometheus (<code>127.0.0.1:9090</code>) secara terbatas di antarmuka loopback."</p>
 </blockquote>
 <h3 id="pertanyaan-lanjutan-resmi-dari-soal_2">❓ Pertanyaan Lanjutan (Resmi dari Soal)</h3>
 <ul>
 <li><strong>Tanya:</strong> <em>Mengapa cAdvisor memakai <code>privileged: true</code>, dan di mesin seperti apa itu tidak boleh dijalankan?</em></li>
-<li><strong>Jawaban:</strong></li>
-<li><strong>Alasan teknis memakai <code>privileged: true</code>:</strong> cAdvisor harus membaca statistik kernel cgroups seluruh container secara langsung di <code>/sys/fs/cgroup</code>, memeriksa mount root filesystem host (<code>/rootfs</code>), serta membaca runtime socket (<code>/var/run/docker.sock</code>). Container standar tanpa privilege tinggi diblokir oleh isolasi kernel/AppArmor/seccomp.</li>
-<li><strong>Di mesin seperti apa TIDAK BOLEH dijalankan:</strong> Dilarang keras pada <strong>server produksi multi-tenant</strong>, shared cluster yang menjalankan container dari pihak ketiga (<em>untrusted workload</em>), atau mesin yang terekspos langsung ke jaringan publik. Mode <code>privileged: true</code> memberikan kapabilitas penuh setara <strong><code>root</code> pada host</strong> sehingga bila cAdvisor memiliki celah kerentanan (<em>RCE</em>), penyerang dapat langsung melakukan <strong>Container Escape</strong> dan mengambil alih seluruh sistem operasi host.</li>
+<li><strong>Jawaban Mendalam:</strong></li>
+<li><strong>Mengapa cAdvisor memakai <code>privileged: true</code>:</strong> Container Linux normalnya terisolasi ketat oleh <em>Linux namespaces</em>, <em>cgroups</em>, <em>seccomp</em>, <em>AppArmor/SELinux</em>, dan daftar <em>Linux Capabilities</em> terbatas. cAdvisor bertugas memantau <strong>seluruh container lain</strong> di host yang sama, sehingga ia membutuhkan akses langsung membaca hierarki cgroups kernel (<code>/sys/fs/cgroup</code>), statistik sistem di <code>/rootfs</code>, serta berkomunikasi dengan runtime socket (<code>/var/run/docker.sock</code>) dan <code>/var/lib/docker</code>. Tanpa <code>privileged: true</code>, sebagian metrik cgroup/disk I/O/namespace diblokir oleh kernel.</li>
+<li><strong>Di mesin seperti apa TIDAK BOLEH dijalankan:</strong><ol>
+<li><strong>Server produksi <em>multi-tenant</em></strong> (satu host dipakai bersama oleh beberapa tim/klien berbeda).</li>
+<li><strong>Node yang menjalankan <em>untrusted workload</em></strong> atau kode dari pihak ketiga.</li>
+<li><strong>Server publik yang terekspos langsung ke internet</strong> tanpa segmentasi ketat.</li>
+</ol>
+</li>
+<li><strong>Risiko Keamanan Utamanya — Container Escape:</strong> Flag <code>privileged: true</code> mematikan pembatasan <em>seccomp</em> &amp; <em>AppArmor</em>, memberikan seluruh <em>Linux Capabilities</em> (termasuk <code>CAP_SYS_ADMIN</code>), serta memberi akses baca-tulis ke seluruh perangkat di <code>/dev</code> milik host. Jika ada celah kerentanan (RCE) pada cAdvisor, penyerang dapat langsung melakukan <em>mount</em> partisi disk host (<code>mount /dev/sda1</code>) dan mengambil alih <strong>akses <code>root</code> penuh atas OS Host</strong>.</li>
 </ul>
 <h3 id="kemungkinan-pertanyaan-tambahan-penguji_2">🎯 Kemungkinan Pertanyaan Tambahan Penguji</h3>
 <ol>
-<li><strong>Apa perbedaan metrik yang dikumpulkan Node Exporter dibanding cAdvisor?</strong></li>
-<li><strong>Node Exporter</strong> mengumpulkan metrik level <strong>Host / OS</strong> (total CPU host, RAM host, disk filesystem, trafik NIC host). <strong>cAdvisor</strong> mengumpulkan metrik level <strong>per-Container</strong> (CPU usage &amp; throttling tiap container, memory working set tiap container, I/O container).</li>
-<li><strong>Di Docker Desktop Windows, apakah Node Exporter membaca resource native Windows Anda?</strong></li>
-<li>Tidak langsung. Di Docker Desktop Windows/WSL 2, Node Exporter dan cAdvisor membaca resource milik <strong>Linux utility VM (WSL 2)</strong> tempat Docker Engine berjalan, bukan seluruh alokasi native OS Windows.</li>
-<li><strong>Jika di produksi tidak boleh <code>privileged: true</code>, bagaimana cara memantau container dengan aman?</strong></li>
-<li>Memanfaatkan agen host terisolasi atau metrik cAdvisor bawaan <code>kubelet</code> (pada Kubernetes), atau menurunkan izin dengan <code>cap_drop: ALL</code> dan hanya memberi kapabilitas minimal yang benar-benar diperlukan dengan volume mount <em>read-only</em> ketat.</li>
+<li><strong>Bagaimana alternatif memantau container di produksi tanpa <code>privileged: true</code>?</strong></li>
+<li>Di Kubernetes, metrik container sudah dikumpulkan langsung oleh <code>kubelet</code> (built-in cAdvisor) sehingga tidak perlu men-deploy container cAdvisor privileged terpisah. Pada Docker standalone, dapat dijalankan sebagai daemon sistem host dengan systemd sandboxing, atau menurunkan hak dengan <code>cap_drop: ALL</code> + hanya menambahkan kapabilitas minimal yang teruji + volume mount <code>:ro</code> ketat.</li>
+<li><strong>Apa batas interpretasi Node Exporter &amp; cAdvisor saat dijalankan di Docker Desktop Windows?</strong></li>
+<li>Pada Windows (Docker Desktop + WSL 2), Linux kernel yang diamati Node Exporter dan cAdvisor adalah <strong>Linux Utility VM (WSL 2)</strong> tempat Docker Engine berjalan, bukan keseluruhan OS Windows native secara langsung.</li>
+<li><strong>Kenapa pada <code>prometheus.yml</code> target cAdvisor ditulis <code>cadvisor:8080</code>, padahal di browser kita membukanya di <code>localhost:8081</code>?</strong></li>
+<li>Karena di <code>compose.yaml</code> pemetaannya adalah <code>8081:8080</code> (<code>&lt;host_port&gt;:&lt;container_port&gt;</code>). Browser berada di <strong>host</strong> sehingga memakai port <code>8081</code>, sedangkan Prometheus berada di <strong>jaringan internal Docker <code>monitoring-net</code></strong> sehingga menghubungi port asli proses di dalam container cAdvisor yaitu <code>8080</code>.</li>
 </ol>
 <hr />
 <h2 id="soal-16-load-test-dan-denominator-cpu">SOAL 16: Load Test dan Denominator CPU</h2>
@@ -294,122 +310,139 @@ type prometheus\prometheus.yml
 <pre><code class="language-cmd">:: Langkah 16.1 — Nyalakan container load-generator (dibatasi cpus: 0.50 dan mem_limit: 64m)
 docker compose --profile load up -d load-generator
 
-:: Langkah 16.2 — Pastikan load-generator berjalan
+:: Langkah 16.2 — Pastikan load-generator benar-benar aktif berjalan
 docker ps --filter &quot;name=load-generator&quot;
 </code></pre>
-<p><strong>Langkah 16.3 — Buka Browser &amp; Amati Selama ±1–2 Menit:</strong>
-Buka <strong><a href="http://127.0.0.1:9090/graph">http://127.0.0.1:9090/graph</a></strong> (Prometheus Graph) dan jalankan 3 query perbandingan ini (bisa juga buka Grafana <strong><a href="http://127.0.0.1:3000">http://127.0.0.1:3000</a></strong> login <code>admin</code> / <code>admin123</code>):</p>
+<h3 id="langkah-163-amati-grafik-di-grafana-explore-atau-prometheus-graph-selama-12-menit">🌐 Langkah 16.3 — Amati Grafik di Grafana Explore (atau Prometheus Graph) Selama ±1–2 Menit</h3>
 <ol>
-<li><strong>CPU Container <code>load-generator</code> (satuan core — recording rule resmi <code>bab-07-cs.md</code> &amp; query mentah):</strong>
-   <code>promql
-   container:cpu_usage_cores:rate1m{name=~".*load-generator.*"}</code>
-   <em>(Atau query langsung tanpa recording rule: <code>sum(rate(container_cpu_usage_seconds_total{name=~".*load-generator.*"}[1m]))</code>. Kamu juga bisa mengecek alert <strong><code>ALERTS{alertname="ContainerHighCPU"}</code></strong> setelah 1 menit karena <code>0.50 &gt; 0.30</code> core. Jika di Docker Desktop WSL2 label <code>name</code> tidak muncul karena cgroup v2, pakai <code>topk(5, rate(container_cpu_usage_seconds_total{id=~"/docker/.*"}[1m]))</code> untuk melihat container yang melonjak ke <code>0.50</code>).</em></li>
-<li><strong>CPU Host Keseluruhan (satuan % dari seluruh core):</strong>
-   <code>promql
-   100 - (avg(rate(node_cpu_seconds_total{mode="idle"}[1m])) * 100)</code>
-   <em>(Atau memakai recording rule: <code>instance:node_cpu_utilisation:ratio_rate5m * 100</code> — catatan: jendela 5m naik lebih pelan daripada 1m).</em></li>
-<li><strong>Cek Jumlah Core Host (Denominator):</strong>
-   <code>promql
-   count(node_cpu_seconds_total{mode="idle"})</code></li>
+<li>Buka <strong><a href="http://localhost:3000">http://localhost:3000</a></strong> (login <code>admin</code> / <code>admin123</code>), klik menu <strong><code>Explore</code></strong> di sisi kiri, pastikan datasource <strong><code>Prometheus</code></strong>.</li>
+<li>Klik mode <strong><code>Code</code></strong> pada kanan kotak query, lalu masukkan 2 query berikut:</li>
+<li><strong>Query A — CPU Container <code>load-generator</code> (satuan: core CPU):</strong>
+     <code>promql
+     sum(rate(container_cpu_usage_seconds_total{name=~".*load-generator.*"}[1m]))</code></li>
+<li><strong>Query B — CPU Host Keseluruhan (satuan: % dari total semua core host):</strong>
+     <code>promql
+     100 - (avg(rate(node_cpu_seconds_total{mode="idle"}[1m])) * 100)</code></li>
+<li><em>(Query C opsional — Membuktikan jumlah core host / denominator):</em>
+     <code>promql
+     count(node_cpu_seconds_total{mode="idle"})</code></li>
+<li>Klik <strong>ikon jam (<code>🕒 ⌄</code>)</strong> di kanan atas -&gt; pilih <strong><code>Last 15 minutes</code></strong>, lalu klik <strong>tombol biru (<code>🔄</code>)</strong> untuk menjalankan query (bisa klik panah kecil di sebelah tombol biru -&gt; pilih <strong><code>5s</code></strong> untuk auto-refresh).</li>
+<li><strong>Tunggu 30–60 detik</strong> sampai minimal 2 sampel scrape terkumpul, lalu amati grafik selama ±2 menit.</li>
 </ol>
-<p><strong>Langkah 16.4 — Setelah Diamati ±2 Menit, Hentikan &amp; Hapus <code>load-generator</code>:</strong></p>
-<pre><code class="language-cmd">docker compose --profile load stop load-generator
+<pre><code class="language-cmd">:: Langkah 16.4 — Setelah diamati ±2 menit, hentikan &amp; hapus load-generator
+docker compose --profile load stop load-generator
 docker compose --profile load rm -f load-generator
 </code></pre>
+<h3 id="bedah-anatomi-promql-mekanisme-kernel-cpu">🔍 Bedah Anatomi PromQL &amp; Mekanisme Kernel CPU</h3>
+<ul>
+<li><strong>Mengapa <code>rate(...[1m])</code>?</strong> <code>container_cpu_usage_seconds_total</code> dan <code>node_cpu_seconds_total</code> adalah tipe <strong>Counter</strong> (akumulasi detik CPU yang terus bertambah). <code>rate(...[1m])</code> menghitung laju pemakaian detik CPU per detik waktu nyata ($\frac{\Delta \text{CPU_seconds}}{\Delta \text{wall_seconds}}$) selama 1 menit terakhir (4× <code>scrape_interval</code> 15s, sesuai praktik terbaik Prometheus agar selalu punya ≥2 sampel).</li>
+<li><strong>Mengapa <code>mode="idle"</code> dikurang dari <code>100</code>?</strong> <code>node_cpu_seconds_total</code> memecah waktu CPU ke beberapa mode (<code>user</code>, <code>system</code>, <code>iowait</code>, <code>irq</code>, <code>idle</code>, dll.). Daripada menjumlahkan seluruh mode sibuk satu per satu, cara paling akurat menghitung total CPU sibuk host adalah <code>100 - (% waktu idle)</code>.</li>
+<li><strong>Mekanisme <code>cpus: 0.50</code> di Linux Kernel (CFS Cgroup):</strong> Docker menerjemahkan <code>cpus: 0.50</code> ke <em>Completely Fair Scheduler</em> (<code>cpu.cfs_period_us = 100000</code> / 100ms dan <code>cpu.cfs_quota_us = 50000</code> / 50ms). Artinya dalam setiap jendela 100ms, proses <code>while :; do :; done</code> di dalam <code>load-generator</code> hanya diizinkan memakai CPU maksimal 50ms—sisanya ditahan (<em>CPU throttled</em>) oleh kernel!</li>
+</ul>
 <h3 id="yang-ditunjukkan-ke-penguji_3">👁️ Yang Ditunjukkan ke Penguji</h3>
 <ol>
-<li>Grafik <strong>CPU container <code>load-generator</code></strong> melonjak cepat dan mendatar tepat di angka <strong><code>~0.50</code> core</strong> (sesuai limit <code>cpus: 0.50</code> di <code>compose.yaml</code>).</li>
-<li>Grafik <strong>CPU host</strong> naik jauh lebih kecil secara persentase—sebesar <strong>$\frac{0.50}{N_{\text{core}}} \times 100\%$</strong> (misal pada VM 8 vCPU naik sekitar <strong><code>+6.25%</code></strong>, atau pada VM 12 vCPU naik <strong><code>+4.17%</code></strong>).</li>
-<li>Begitu perintah <code>stop</code> dijalankan, kedua grafik turun kembali ke baseline awal pada waktu yang sama.</li>
+<li><strong>Garis Query A (CPU Container <code>load-generator</code>):</strong> Naik dan mendatar tepat di <strong><code>~0.50</code> core</strong> (100% dari batas limit container itu sendiri).</li>
+<li><strong>Garis Query B (CPU Host %):</strong> Sebelumnya datar di baseline (<code>~1%</code>), lalu <strong>persis di detik yang sama</strong> naik membentuk bukit sekitar <strong><code>+2.5%</code></strong> (menjadi <code>~3.5% – 4.5%</code>), kemudian langsung turun kembali ke baseline begitu <code>load-generator</code> distop.</li>
+<li><strong>Angka Denominator (Query C):</strong> Pada laptop Anda, <code>count(node_cpu_seconds_total{mode="idle"})</code> bernilai <strong><code>20</code></strong> (20 logical core). Perhitungan matematisnya persis cocok:
+   $$\Delta \text{CPU Host} = \frac{0.50\text{ core}}{20\text{ core}} \times 100\% = \mathbf{+2.5\%}$$</li>
 </ol>
-<h3 id="penjelasan-ringkas-kata-kata-anda_3">🗣️ Penjelasan Ringkas (Kata-kata Anda)</h3>
+<h3 id="penjelasan-mendalam-kata-kata-anda_3">🗣️ Penjelasan Mendalam (Kata-kata Anda)</h3>
 <blockquote>
-<p>"Angka CPU container dan CPU host berbeda drastis karena perbedaan <strong>denominator (pembagi)</strong>. <code>load-generator</code> menjalankan <em>infinite loop</em> tetapi dibatasi cgroup <code>cpus: 0.50</code>, sehingga cAdvisor mencatatnya mentok di <strong>0.5 core</strong> (artinya 100% dari kuota container itu sendiri, mulai terkena <em>CPU throttling</em>). Sebaliknya, metrik CPU host memakai <code>avg()</code> atas <strong>seluruh $N$ logical core</strong> yang tersedia di VM host, sehingga tambahan beban 0.5 core hanya menaikkan total CPU host sebesar $\frac{0.5}{N} \times 100\%$. Ini penting dalam operasi: CPU host yang tampak rendah (misal 8%) tidak menjamin container di dalamnya sehat—bisa jadi satu container sudah 100% mentok limit cgroup-nya."</p>
+<p>"Perbedaan angka yang tampak besar antara grafik container (<code>0.50</code> core) dan grafik host (<code>+2.5%</code>) disebabkan oleh <strong>perbedaan denominator (pembagi)</strong>:
+1. <strong>Perspektif Container:</strong> <code>load-generator</code> dibatasi <code>cpus: 0.50</code>. Angka <code>0.50</code> core berarti container sedang memakai <strong>50% dari 1 core penuh</strong>, atau <strong>100% dari kuota limit cgroup-nya sendiri</strong> (sudah mengalami saturasi &amp; <em>CPU throttling</em>).
+2. <strong>Perspektif Host:</strong> Query <code>avg(rate(node_cpu_seconds_total{mode="idle"}[1m]))</code> merata-ratakan seluruh <strong>20 logical core</strong> pada VM host. Jadi tambahan beban <code>0.50</code> core hanya menggeser total utilisasi host sebesar $\frac{0.50}{20} \times 100\% = 2.5\%$.</p>
+<p><strong>Pelajaran operasional penting:</strong> Membaca CPU host yang masih rendah (misal 4%) <strong>tidak boleh</strong> dijadikan patokan bahwa semua aplikasi sehat—bisa jadi satu container penting di dalamnya sudah 100% mentok limit CPU-nya dan melambat parah akibat <em>throttling</em>."</p>
 </blockquote>
 <h3 id="pertanyaan-lanjutan-resmi-dari-soal_3">❓ Pertanyaan Lanjutan (Resmi dari Soal)</h3>
 <ul>
 <li><strong>Tanya:</strong> <em>Bagaimana Anda membuktikan kenaikan CPU host berasal dari load generator, bukan proses lain?</em></li>
-<li><strong>Jawaban:</strong> Melalui <strong>3 bukti korelasi terukur</strong>:</li>
-<li><strong>Korelasi Waktu Presisi (<em>Step Change</em>):</strong> Waktu mulai kenaikan dan waktu turunnya kurva CPU host di Node Exporter bertepatan persis (detik demi detik) dengan waktu start dan stop container <code>load-generator</code>.</li>
-<li><strong>Kesamaan Magnitudo Delta ($\Delta$ Core):</strong> Jika dihitung dalam satuan core absolut <code>sum(rate(node_cpu_seconds_total{mode!="idle"}[1m]))</code>, selisih kenaikan total core host adalah <strong>+0.50 core</strong>, persis sama dengan konsumsi <code>load-generator</code> di cAdvisor (<code>~0.50 core</code>), sementara konsumsi container lain (<code>prometheus</code>, <code>grafana</code>, <code>postgres-db</code>) tetap datar.</li>
-<li><strong>Indikator Throttling cgroup:</strong> Metrik <code>rate(container_cpu_cfs_throttled_periods_total[1m])</code> hanya melonjak pada container <code>load-generator</code>, membuktikan container itulah yang secara aktif menghabiskan kuota CPU-nya.</li>
+<li><strong>Jawaban Mendalam (3 Bukti Korelasi Terukur):</strong></li>
+<li><strong>Korelasi Timestamp Presisi (<em>Step-Change Correlation</em>):</strong> Pada grafik Grafana Explore, titik awal naiknya bukit CPU host (garis kuning) berimpit tepat detik demi detik dengan kemunculan kurva <code>load-generator</code> (garis hijau), dan titik turunnya kembali ke baseline berimpit persis saat <code>load-generator</code> dihentikan.</li>
+<li><strong>Kesamaan Magnitudo Kuantitatif ($\Delta$ Core):</strong> Jika kita memeriksa total pemakaian CPU host dalam satuan <strong>core absolut</strong> (<code>sum(rate(node_cpu_seconds_total{mode!="idle"}[1m]))</code>), selisih kenaikannya sebesar <strong><code>+0.50</code> core</strong>, yang identik dengan angka <code>rate(container_cpu_usage_seconds_total{name="load-generator"}[1m]) ≈ 0.50</code> sementara seluruh container lain (<code>prometheus</code>, <code>grafana</code>, <code>postgres-db</code>, <code>flask-app</code>) tetap datar mendekati nol.</li>
+<li><strong>Bukti Saturasi cgroup (CPU Throttling):</strong> Metrik <code>rate(container_cpu_cfs_throttled_periods_total{name=~".*load-generator.*"}[1m])</code> hanya melonjak pada container <code>load-generator</code>, membuktikan secara forensik kernel bahwa container inilah yang sedang menekan jatah CPU.</li>
 </ul>
 <h3 id="kemungkinan-pertanyaan-tambahan-penguji_3">🎯 Kemungkinan Pertanyaan Tambahan Penguji</h3>
 <ol>
-<li><strong>Apa arti <code>cpus: 0.50</code> pada Docker Compose di tingkat kernel Linux?</strong></li>
-<li>Docker menerjemahkannya ke CFS (<em>Completely Fair Scheduler</em>) cgroup: dalam periode 100ms (<code>cpu.cfs_period_us = 100000</code>), proses dalam container hanya boleh memakai CPU maksimal 50ms (<code>cpu.cfs_quota_us = 50000</code>). Jika melebihi, kernel akan menahannya (<em>CPU throttling</em>) hingga periode berikutnya.</li>
-<li><strong>Kenapa <code>load-generator</code> dipasangi <code>profiles: [load]</code> di <code>compose.yaml</code>?</strong></li>
-<li>Agar container pembebanan tidak ikut menyala otomatis saat menjalankan <code>docker compose up -d</code> normal, dan hanya aktif secara sadar saat pengujian beban dilakukan.</li>
+<li><strong>Mengapa <code>load-generator</code> diberi <code>profiles: [load]</code> di <code>compose.yaml</code>?</strong></li>
+<li>Agar container pembebanan tidak pernah ikut menyala secara tidak sengaja saat operator menjalankan <code>docker compose up -d</code> normal; ia hanya aktif bila dipanggil secara eksplisit dengan <code>--profile load</code>.</li>
+<li><strong>Mengapa <code>load-generator</code> juga dipasang <code>mem_limit: 64m</code>, <code>read_only: true</code>, dan <code>no-new-privileges:true</code>?</strong></li>
+<li>Untuk menerapkan <em>safe load testing / blast-radius containment</em>: memastikan skrip uji beban tidak bisa menghabiskan RAM host (OOM killer) atau menulis file sampah ke disk.</li>
 </ol>
 <hr />
 <h1 id="transisi-2-matikan-bab-7-kembali-nyalakan-bab-6-portal-pmb">TRANSISI 2: Matikan Bab 7 ──► Kembali &amp; Nyalakan Bab 6 (Portal PMB)</h1>
 <blockquote>
-<p>⚠️ <strong>Setelah Soal 11 &amp; Soal 16 selesai, matikan dulu seluruh container Bab 7</strong> (termasuk <code>load-generator</code> bila masih tersisa), baru pindah kembali ke folder <code>bab-6</code> dan nyalakan stack Portal PMB.</p>
+<p>⚠️ <strong>WAJIB DILAKUKAN SEBELUM LANJUT KE STUDI KASUS PORTAL PMB!</strong> Matikan seluruh container Bab 7 terlebih dahulu, lalu kembali ke folder <code>bab-6</code>.</p>
 </blockquote>
-<pre><code class="language-cmd">:: 1. Pastikan sedang berada di folder bab-7, lalu MATIKAN seluruh container Bab 7
-cd &quot;C:\Users\Lenovo\Downloads\kuliah pens\FILE TUGAS\Rincian Tugas\SEMESTER 5\Workshop DevOps\new\bab-7&quot;
-docker compose --profile load down
+<pre><code class="language-cmd">:: 1. Pastikan masih di folder bab-7, lalu matikan stack Bab 7
+docker compose down
 
-:: 2. Cek sebentar bahwa container Bab 7 sudah bersih/mati
-docker ps
+:: 2. Pindah kembali ke direktori bab-6 (Stack Portal PMB)
+cd &quot;..\bab-6&quot;
 
-:: 3. Pindah kembali ke direktori bab-6 (Stack Portal PMB)
-cd &quot;C:\Users\Lenovo\Downloads\kuliah pens\FILE TUGAS\Rincian Tugas\SEMESTER 5\Workshop DevOps\new\bab-6&quot;
-
-:: 4. Nyalakan kembali seluruh service Portal PMB
+:: 3. Nyalakan kembali stack Portal PMB
 docker compose up -d
 
-:: 5. Tunggu ±10-15 detik, lalu pastikan seluruh 6 container Up / healthy
+:: 4. Tunggu ±10-15 detik, lalu pastikan seluruh 6 container Up / healthy
 docker compose ps
 </code></pre>
 <hr />
 <h1 id="tahap-3-studi-kasus-portal-pmb-soal-22-failure-injection-mode-timeout">TAHAP 3: STUDI KASUS PORTAL PMB (SOAL 22 — FAILURE INJECTION MODE <code>timeout</code>)</h1>
 <h2 id="soal-22-tahap-b-failure-injection-mode-timeout">SOAL 22: Tahap B — Failure Injection Mode <code>timeout</code></h2>
 <h3 id="langkah-demonstrasi-jalankan-berurutan-di-folder-bab-6_1">💻 Langkah Demonstrasi (Jalankan Berurutan di Folder <code>bab-6</code>)</h3>
-<pre><code class="language-cmd">:: Langkah 22.1 — Aktifkan mode insiden 'timeout' DAN kirim 1 pendaftaran baru otomatis
+<pre><code class="language-cmd">:: Langkah 22.1 — Aktifkan mode insiden 'timeout' DAN kirim 1 pendaftaran baru secara otomatis
 &quot;C:\Program Files\Git\bin\bash.exe&quot; ./scripts/demo-incident.sh
-</code></pre>
-<p><em>(Catatan PowerShell: tambahkan <code>&amp;</code> di depan -&gt; <code>&amp; "C:\Program Files\Git\bin\bash.exe" ./scripts/demo-incident.sh</code>)</em>.<br />
-<strong>Catat <code>Request ID: REQ-xxxxxxxx...</code> yang tercetak di terminal!</strong></p>
-<p><em>(Alternatif bila ingin demonstrasi interaktif via browser: jalankan <code>"C:\Program Files\Git\bin\bash.exe" ./scripts/set-incident.sh timeout</code>, lalu buka <strong><a href="http://127.0.0.1:8080/login">http://127.0.0.1:8080/login</a></strong> -&gt; login <code>student</code> / <code>StudentLab!2026</code> -&gt; kirim form pendaftaran).</em></p>
-<pre><code class="language-cmd">:: Langkah 22.2 — TANPA membuka kode aplikasi, temukan service PERTAMA yang menghasilkan WARN atau ERROR di log-db
+
+:: Langkah 22.2 — TANPA membuka kode aplikasi, cari service PERTAMA yang mengeluarkan WARN atau ERROR di log-db
 docker compose exec -T log-db psql -U log_admin -d logdb -c &quot;WITH events AS (SELECT time, (data-&gt;&gt;'log')::jsonb AS ev FROM logs.fluentbit WHERE tag LIKE 'pmb.%' AND left(ltrim(data-&gt;&gt;'log'),1)='{') SELECT time, ev-&gt;&gt;'service' AS service, ev-&gt;&gt;'severity' AS severity, ev-&gt;&gt;'event' AS event, ev-&gt;&gt;'attempt' AS attempt, ev-&gt;&gt;'error_code' AS error_code, ev-&gt;&gt;'request_id' AS req_id FROM events WHERE ev-&gt;&gt;'severity' IN ('WARN','ERROR') ORDER BY time DESC LIMIT 10;&quot;
 
-:: Langkah 22.3 — Rekonstruksi kronologi LENGKAP untuk Request ID insiden TERBARU (otomatis, tidak perlu ganti REQ-XXXX)
+:: Langkah 22.3 — Rekonstruksi kronologi LENGKAP untuk Request ID insiden TERBARU (otomatis, tanpa perlu ganti REQ-XXXX)
 docker compose exec -T log-db psql -U log_admin -d logdb -c &quot;WITH events AS (SELECT time, (data-&gt;&gt;'log')::jsonb AS ev FROM logs.fluentbit WHERE tag LIKE 'pmb.%' AND left(ltrim(data-&gt;&gt;'log'),1)='{'), latest AS (SELECT ev-&gt;&gt;'request_id' AS rid FROM events WHERE ev-&gt;&gt;'severity'='ERROR' ORDER BY time DESC LIMIT 1) SELECT time, ev-&gt;&gt;'service' AS service, ev-&gt;&gt;'severity' AS severity, ev-&gt;&gt;'event' AS event, ev-&gt;&gt;'attempt' AS attempt, ev-&gt;&gt;'error_code' AS error_code, ev-&gt;&gt;'request_id' AS req_id FROM events, latest WHERE ev-&gt;&gt;'request_id' = latest.rid ORDER BY time ASC;&quot;
 
 :: Langkah 22.4 — Buktikan dampaknya pada status transaksi di database operasional (app-db)
 docker compose exec -T app-db psql -U pmb_admin -d pmbdb -c &quot;SELECT public_id, status, attempt, failure_code, request_id, updated_at FROM registrations ORDER BY updated_at DESC LIMIT 3;&quot;
 
-:: Langkah 22.5 — Buktikan bahwa seluruh container masih berstatus Up / healthy walau transaksi gagal!
+:: Langkah 22.5 — Buktikan seluruh container tetap berstatus Up / healthy meski transaksi gagal!
 docker compose ps
 </code></pre>
+<p><em>(Opsional Visual Web: Buka <strong><a href="http://127.0.0.1:8080/status">http://127.0.0.1:8080/status</a></strong> di Chrome untuk memperlihatkan status <code>FAILED</code> / <code>VERIFY-TIMEOUT</code> dengan <code>Mode insiden saat ini: timeout</code> yang cocok 1-ke-1 dengan hasil SQL <code>app-db</code> dan <code>log-db</code>).</em></p>
+<h3 id="bedah-anatomi-arsitektur-alur-transaksi-pmb">🔍 Bedah Anatomi Arsitektur &amp; Alur Transaksi PMB</h3>
+<ul>
+<li><strong>Pemisahan Database (<em>Fault Isolation</em>):</strong> Portal PMB memisahkan <code>app-db</code> (<code>pmbdb</code> pada <code>app-net</code>) untuk data bisnis pendaftar dari <code>log-db</code> (<code>logdb</code> pada <code>logging-net</code>) untuk evidence audit.</li>
+<li><strong>Pola Asynchronous Worker:</strong> Saat user mengirim formulir pendaftaran ke <code>registration-api</code>, API tidak memblokir browser terlalu lama—ia langsung menyimpan baris ke tabel <code>registrations</code> dengan status awal <code>SUBMITTED</code> dan mengembalikan <code>X-Request-ID</code> (<em>Correlation ID</em>). Di latar belakang, <code>verification-worker</code> mengambil baris tersebut (<code>PROCESSING</code>), memverifikasinya, dan memperbarui status akhir menjadi <code>VERIFIED</code> atau <code>FAILED</code>.</li>
+<li><strong>Mekanisme Failure Injection (<code>lab_control</code>):</strong> Skrip <code>set-incident.sh timeout</code> mengubah nilai <code>incident_mode = 'timeout'</code> pada tabel <code>lab_control</code> di <code>app-db</code>, yang menyimulasikan kegagalan timeout dependensi saat <code>verification-worker</code> melakukan verifikasi—tanpa mematikan container mana pun.</li>
+</ul>
 <h3 id="yang-ditunjukkan-ke-penguji_4">👁️ Yang Ditunjukkan ke Penguji</h3>
 <ol>
-<li>Dari <code>Langkah 22.2</code>: <strong>Service pertama</strong> yang mencatat <code>WARN</code> dan <code>ERROR</code> adalah <strong><code>verification-worker</code></strong> (sementara <code>registration-api</code> dan <code>auth-service</code> tidak mengeluarkan error).</li>
-<li>Dari <code>Langkah 22.3</code>: Rekonstruksi kronologi untuk satu <code>request_id</code> memperlihatkan urutan persis:</li>
-<li><code>registration-api</code> -&gt; pendaftaran diterima (<code>INFO</code>)</li>
-<li><code>verification-worker</code> -&gt; <strong><code>verification_started</code></strong> (<code>INFO</code>)</li>
-<li><code>verification-worker</code> -&gt; <strong><code>verification_retry</code></strong> (<code>WARN</code>, <code>attempt = 1</code>, <code>2</code>, <code>3</code>)</li>
-<li><code>verification-worker</code> -&gt; <strong><code>dependency_timeout</code></strong> (<code>ERROR</code>, <code>attempt = 3</code>, <code>error_code = VERIFY-TIMEOUT</code>)</li>
-<li>Dari <code>Langkah 22.4</code>: Di database transaksi <code>app-db</code> (tabel <code>registrations</code>), transaksi berakhir pada status <strong><code>FAILED</code></strong>, <strong><code>attempt = 3</code></strong>, dan <strong><code>failure_code = VERIFY-TIMEOUT</code></strong> (sebelumnya sempat tertahan di <code>PROCESSING</code> selama percobaan ulang).</li>
-<li>Dari <code>Langkah 22.5</code>: <code>docker compose ps</code> menunjukkan seluruh 6 container tetap <strong><code>Up (healthy)</code></strong>.</li>
+<li><strong>Identifikasi Service Penyebab Pertama (<code>Langkah 22.2</code>):</strong> Tanpa membuka kode aplikasi, query <code>WHERE severity IN ('WARN', 'ERROR')</code> langsung menunjuk <strong><code>verification-worker</code></strong> sebagai service pertama dan satu-satunya yang mencatat anomali.</li>
+<li><strong>Rekonstruksi Kronologi Lengkap (<code>Langkah 22.3</code>):</strong> Untuk satu <code>request_id</code> yang sama, terlihat rantai kausalitas utuh secara kronologis:</li>
+<li><code>registration-api</code> (<code>INFO</code>) -&gt; transaksi pendaftaran diterima dan dicatat.</li>
+<li><code>verification-worker</code> (<code>INFO</code>) -&gt; <strong><code>verification_started</code></strong> (worker mulai memproses pendaftaran).</li>
+<li><code>verification-worker</code> (<code>WARN</code>) -&gt; <strong><code>verification_retry</code></strong> sebanyak <strong>3 kali berurutan (<code>attempt = 1</code>, <code>2</code>, <code>3</code>)</strong>.</li>
+<li><code>verification-worker</code> (<code>ERROR</code>) -&gt; <strong><code>dependency_timeout</code></strong> pada <code>attempt = 3</code> dengan <strong><code>error_code = VERIFY-TIMEOUT</code></strong>.</li>
+<li><strong>Dampak Bisnis di Database Transaksi (<code>Langkah 22.4</code>):</strong> Pada tabel <code>registrations</code> di <code>app-db</code>, baris dengan <code>request_id</code> yang sama berakhir di state <strong><code>status = FAILED</code></strong>, <strong><code>attempt = 3</code></strong>, dan <strong><code>failure_code = VERIFY-TIMEOUT</code></strong> (sebelumnya sempat tertahan di <code>SUBMITTED</code>/<code>PROCESSING</code> selama 3 siklus retry).</li>
+<li><strong>Kontras Status Infrastruktur (<code>Langkah 22.5</code>):</strong> <code>docker compose ps</code> menunjukkan seluruh 6 container tetap <strong><code>Up</code> / <code>healthy</code></strong>.</li>
 </ol>
-<h3 id="penjelasan-ringkas-kata-kata-anda_4">🗣️ Penjelasan Ringkas (Kata-kata Anda)</h3>
+<h3 id="penjelasan-mendalam-kata-kata-anda_4">🗣️ Penjelasan Mendalam (Kata-kata Anda)</h3>
 <blockquote>
-<p>"Tanpa membuka kode sumber aplikasi, investigasi murni dari centralized logging (<code>logs.fluentbit</code>) menunjukkan bahwa jalur depan <code>registration-api</code> menerima pendaftaran secara normal dan memasukkannya ke antrean (<code>PROCESSING</code>). Anomali pertama muncul di <strong><code>verification-worker</code></strong>, yang memulai proses (<code>verification_started</code>), lalu gagal berulang kali sebanyak 3 kali percobaan (<code>verification_retry</code> attempt 1, 2, 3) hingga memicu <code>dependency_timeout</code> dengan kode <code>VERIFY-TIMEOUT</code>. Dampaknya terkonfirmasi di database transaksi <code>registrations</code>: status transaksi berubah menjadi <strong><code>FAILED</code></strong> meskipun seluruh container terlihat hidup normal."</p>
+<p>"Studi kasus ini membuktikan kekuatan <strong>Correlation ID (<code>request_id</code>)</strong> pada centralized logging. Tanpa menyentuh satu baris pun kode sumber aplikasi, saya dapat membuktikan dari <code>logs.fluentbit</code> bahwa <code>registration-api</code> dan <code>auth-service</code> bekerja normal di lapisan depan, sedangkan kegagalan dimulai di <strong><code>verification-worker</code></strong>: dimulai dari <code>verification_started</code>, gagal 3 kali percobaan (<code>verification_retry</code> attempt 1, 2, 3), hingga membentur <code>dependency_timeout</code> (<code>VERIFY-TIMEOUT</code>). Jejak log ini berkorelasi 1-ke-1 dengan database transaksi <code>registrations</code> yang mencatat status akhir <strong><code>FAILED</code></strong>, padahal dari sudut pandang Docker seluruh container terlihat sehat (<code>Up</code>)."</p>
 </blockquote>
 <h3 id="pertanyaan-lanjutan-resmi-dari-soal_4">❓ Pertanyaan Lanjutan (Resmi dari Soal)</h3>
 <ul>
 <li><strong>Tanya:</strong> <em>Mengapa status container <code>Up</code> tidak membuktikan fungsi bisnis sehat?</em></li>
-<li><strong>Jawaban:</strong> Karena status <code>Up</code> pada Docker hanya menandakan <strong>proses utama OS (PID 1 seperti Gunicorn / <code>python worker.py</code>) masih hidup di memori dan belum exit/crash</strong>, dan healthcheck standar (<code>/healthz</code>) biasanya hanya mengecek apakah HTTP server merespons <code>200 OK</code> secara lokal. Proses yang <code>Up</code> tetap bisa gagal total menjalankan fungsi bisnis akibat <strong>timeout dependensi downstream, deadlock worker, kehabisan pool koneksi DB, atau bug logika bisnis</strong>. Oleh karena itu, kesehatan layanan harus dinilai dari <strong>kombinasi ketersediaan (<em>availability</em>) + kebenaran hasil transaksi (<em>business SLI</em>, error rate di centralized log, dan state database)</strong>.</li>
+<li><strong>Jawaban Mendalam:</strong></li>
+<li><strong>Liveness Proses $\neq$ Kebenaran Logika Bisnis:</strong> Status <code>Up</code> pada Docker hanya mengonfirmasi bahwa <strong>PID 1 di dalam container</strong> (misal Gunicorn atau <code>python worker.py</code>) masih hidup di tabel proses OS dan belum keluar dengan exit code non-zero.</li>
+<li><strong>Keterbatasan Healthcheck Dangkal:</strong> Healthcheck standar seperti <code>GET /healthz</code> biasanya hanya memastikan HTTP server masih mau membalas <code>200 OK</code> secara lokal, tanpa menguji apakah worker mampu menyelesaikan transaksi end-to-end ke dependensi downstream.</li>
+<li><strong>Contoh Kegagalan Tersembunyi Saat Container <code>Up</code>:</strong> <em>Dependency timeout</em> (seperti insiden ini), <em>thread/worker deadlock</em>, kehabisan <em>database connection pool</em>, antrean pesan menumpuk (<em>queue lag</em>), sertifikat TLS kedaluwarsa, atau bug logika yang melempar HTTP 500.</li>
+<li><strong>Cara Mengukur Kesehatan Bisnis yang Benar:</strong> Memadukan <strong>Business SLI</strong> (rasio transaksi <code>VERIFIED</code> vs <code>FAILED</code>, durasi pemrosesan <em>end-to-end</em>, panjang antrean <code>PROCESSING</code>) dari centralized logging dan metrics, bukan mengandalkan <code>docker ps</code> semata.</li>
 </ul>
 <h3 id="kemungkinan-pertanyaan-tambahan-penguji_4">🎯 Kemungkinan Pertanyaan Tambahan Penguji</h3>
 <ol>
-<li><strong>Kalau mode insiden dikembalikan ke <code>none</code> sekarang, apakah transaksi <code>FAILED</code> tadi otomatis berubah jadi <code>VERIFIED</code>?</strong></li>
-<li><strong>Tidak.</strong> Transaksi baru setelah recovery akan menjadi <code>VERIFIED</code>, tetapi transaksi lama tetap berstatus <code>FAILED</code> karena sudah mencapai batas maksimum retry (terminal state) agar worker tidak terjebak <em>infinite loop</em>. Untuk memulihkannya dibutuhkan mekanisme <em>Dead-Letter Queue (DLQ)</em> dan <em>controlled replay</em> yang <strong>idempoten</strong>.</li>
-<li><strong>Kenapa pada query SQL di <code>log-db</code> kita memakai filter <code>left(ltrim(data-&gt;&gt;'log'), 1) = '{'</code> sebelum melakukan cast <code>(data-&gt;&gt;'log')::jsonb</code>?</strong></li>
-<li>Karena tidak semua baris log yang masuk dari container berbentuk JSON (misalnya log startup/access log teks biasa dari Gunicorn). Jika langsung di-cast <code>::jsonb</code> tanpa filter tersebut, PostgreSQL akan melempar error <code>invalid input syntax for type json</code>.</li>
+<li><strong>Jika mode insiden dikembalikan ke <code>none</code> sekarang, apakah transaksi <code>FAILED</code> tadi otomatis berubah jadi <code>VERIFIED</code>?</strong></li>
+<li><strong>Tidak.</strong> Transaksi baru setelah recovery akan sukses <code>VERIFIED</code>, sedangkan transaksi lama saat insiden tetap <code>FAILED</code> karena sudah mencapai terminal state (kuota 3 retry habis). Tujuannya agar worker tidak terjebak <em>infinite retry loop</em> pada satu data rusak. Untuk memulihkan transaksi lama, diperlukan pola <strong>Dead-Letter Queue (DLQ)</strong> + mekanisme <em>controlled replay</em> yang <strong>idempoten</strong> agar tidak menimbulkan pendaftaran ganda.</li>
+<li><strong>Apa risiko kalau retry dilakukan terlalu agresif tanpa <em>exponential backoff</em> dan <em>jitter</em>?</strong></li>
+<li>Akan memicu <strong><em>Retry Storm / Thundering Herd</em></strong>: ketika dependensi downstream sedang melambat, ratusan worker yang serentak me-retry setiap 1 detik justru akan semakin membebani dan melumpuhkan dependensi tersebut hingga benar-benar jatuh.</li>
+<li><strong>Kenapa pada query <code>log-db</code> kita mengurutkan kronologi pakai <code>ORDER BY time ASC</code>, dan apa bedanya <code>time</code> dengan <code>ev-&gt;&gt;'timestamp'</code>?</strong></li>
+<li><code>ev-&gt;&gt;'timestamp'</code> adalah <strong>Event Time</strong> (waktu persis aplikasi mencatat kejadian), sedangkan kolom <code>time</code> adalah <strong>Collector Time</strong> (waktu Fluent Bit menerima log). Pada kondisi normal keduanya hampir sama, tetapi saat terjadi antrean buffer (<em>ingestion lag</em>), <strong>Event Time aplikasi</strong> lebih akurat mencerminkan urutan kausalitas kejadian bisnis.</li>
 </ol>
 <hr />
 <h1 id="tahap-4-penutup-merapikan-lingkungan-setelah-selesai-sesi">TAHAP 4: Penutup &amp; Merapikan Lingkungan (Setelah Selesai Sesi)</h1>
@@ -429,7 +462,7 @@ docker compose down
 <th style="text-align: center;">Bab</th>
 <th style="text-align: center;">Folder</th>
 <th style="text-align: left;">Perintah Inti</th>
-<th style="text-align: left;">Poin Kunci Jawaban Lanjutan</th>
+<th style="text-align: left;">Poin Kunci Jawaban Mendalam</th>
 </tr>
 </thead>
 <tbody>
@@ -438,35 +471,35 @@ docker compose down
 <td style="text-align: center;">Bab 6</td>
 <td style="text-align: center;"><code>bab-6</code></td>
 <td style="text-align: left;"><code>SELECT pg_typeof(data)...</code> &amp; <code>jsonb_pretty(data)</code></td>
-<td style="text-align: left;">Tipe <code>jsonb</code>; metadata Docker di root, log aplikasi di <code>data-&gt;&gt;'log'</code>. Jadikan <code>severity</code> field sendiri via parser Fluent Bit atau <strong>Generated Column + B-Tree Index</strong>.</td>
+<td style="text-align: left;">Kolom <code>data</code> bertipe <strong><code>jsonb</code></strong> (biner, mendukung GIN index). Metadata Docker (<code>container_name</code>, <code>source</code>) di root; log aplikasi di <code>data-&gt;&gt;'log'</code>. Jadikan <code>severity</code> field sendiri via <strong>Filter Parser Fluent Bit</strong> atau <strong>Generated Column + B-Tree Index</strong>.</td>
 </tr>
 <tr>
 <td style="text-align: center;"><strong>6</strong></td>
 <td style="text-align: center;">Bab 6</td>
 <td style="text-align: center;"><code>bab-6</code></td>
 <td style="text-align: left;"><code>curl.exe -fsS http://127.0.0.1:2020/api/v1/health</code> &amp; <code>/metrics</code></td>
-<td style="text-align: left;">Bandingkan <code>input.records</code> vs <code>output.proc_records</code>. Jika health OK tapi DB diam -&gt; cek <strong><code>output.retries</code></strong>, <strong><code>errors</code></strong>, dan <strong><code>dropped_records</code></strong>.</td>
+<td style="text-align: left;">Bandingkan <strong><code>input.records</code></strong> vs <strong><code>output.proc_records</code></strong>. Jika health OK tapi DB diam: cek <code>input.records</code> (hulu) vs <strong><code>output.retries</code> / <code>errors</code> / <code>dropped_records</code></strong> (hilir DB macet).</td>
 </tr>
 <tr>
 <td style="text-align: center;"><strong>11</strong></td>
 <td style="text-align: center;">Bab 7</td>
 <td style="text-align: center;"><code>bab-7</code></td>
 <td style="text-align: left;"><code>docker compose ps</code>, <code>netstat -ano</code>, <code>type prometheus\prometheus.yml</code></td>
-<td style="text-align: left;">Scrape via DNS internal <code>monitoring-net</code>. cAdvisor <code>privileged: true</code> butuh akses cgroups/socket; <strong>dilarang di multi-tenant</strong> karena risiko <strong>Container Escape</strong>.</td>
+<td style="text-align: left;">Model Pull via DNS internal <code>monitoring-net</code>. Prinsip <em>Least Exposure</em>: hanya <code>127.0.0.1:9090</code> &amp; <code>3000</code> di host. cAdvisor <code>privileged: true</code> butuh akses cgroups/socket; <strong>dilarang di multi-tenant/publik</strong> karena risiko <strong>Container Escape</strong>.</td>
 </tr>
 <tr>
 <td style="text-align: center;"><strong>16</strong></td>
 <td style="text-align: center;">Bab 7</td>
 <td style="text-align: center;"><code>bab-7</code></td>
-<td style="text-align: left;"><code>docker compose --profile load up -d load-generator</code> -&gt; amati -&gt; <code>stop</code></td>
-<td style="text-align: left;">Container mentok limit <code>0.50</code> core; CPU host naik $\frac{0.5}{N_{\text{core}}}\times 100\%$. Buktikan lewat <strong>korelasi timestamp + delta core + CFS throttling</strong>.</td>
+<td style="text-align: left;"><code>docker compose --profile load up -d load-generator</code> -&gt; Grafana Explore -&gt; <code>stop</code></td>
+<td style="text-align: left;">Limit <code>cpus: 0.50</code> (CFS quota 50ms/100ms) -&gt; container mentok <code>0.50</code> core; CPU host naik $\frac{0.50}{20} \times 100\% = +2.5\%$. Buktikan lewat <strong>korelasi timestamp + delta core absolut + CFS throttling</strong>.</td>
 </tr>
 <tr>
 <td style="text-align: center;"><strong>22</strong></td>
 <td style="text-align: center;">PMB</td>
 <td style="text-align: center;"><code>bab-6</code></td>
-<td style="text-align: left;"><code>demo-incident.sh</code> -&gt; query <code>log-db</code> -&gt; query <code>app-db</code> <code>registrations</code></td>
-<td style="text-align: left;">Error pertama: <strong><code>verification-worker</code></strong> (<code>started</code> -&gt; <code>retry 1..3</code> -&gt; <code>dependency_timeout</code>). Status DB: <strong><code>FAILED</code> (<code>VERIFY-TIMEOUT</code>)</strong>. Container <code>Up</code> $\neq$ fungsi bisnis sehat.</td>
+<td style="text-align: left;"><code>demo-incident.sh</code> -&gt; query <code>log-db</code> (otomatis) -&gt; query <code>app-db</code> <code>registrations</code></td>
+<td style="text-align: left;">Error pertama: <strong><code>verification-worker</code></strong> (<code>started</code> -&gt; <code>retry 1..3</code> -&gt; <code>dependency_timeout</code>). Status DB: <strong><code>FAILED</code> (<code>VERIFY-TIMEOUT</code>)</strong>. Container <code>Up</code> hanya cek PID 1 (<em>liveness</em>), <strong>tidak menjamin fungsi bisnis sehat</strong>.</td>
 </tr>
 </tbody>
 </table></div>
