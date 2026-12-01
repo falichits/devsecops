@@ -45,10 +45,14 @@ cd "C:\Users\Lenovo\Downloads\kuliah pens\FILE TUGAS\Rincian Tugas\SEMESTER 5\Wo
 docker compose down
 
 :: 2. Matikan Bab 7 (agar bersih sebelum mulai dari Bab 6)
-cd "..\bab-7"
+cd "C:\Users\Lenovo\Downloads\kuliah pens\FILE TUGAS\Rincian Tugas\SEMESTER 5\Workshop DevOps\new\bab-7"
+docker compose --profile load down
+
+:: 3. Matikan Bab 6 (jika sebelumnya sempat menyala, agar mulai benar-benar bersih)
+cd "C:\Users\Lenovo\Downloads\kuliah pens\FILE TUGAS\Rincian Tugas\SEMESTER 5\Workshop DevOps\new\bab-6"
 docker compose down
 
-:: 3. Cek bahwa tidak ada container yang tersisa
+:: 4. Pastikan tidak ada container yang masih berjalan
 docker ps
 ```
 
@@ -84,8 +88,14 @@ docker compose exec -T log-db psql -U log_admin -d logdb -c "SELECT tag, count(*
 :: Langkah 2.2 — Buktikan tipe data kolom 'data' adalah JSONB
 docker compose exec -T log-db psql -U log_admin -d logdb -c "SELECT pg_typeof(data), count(*) FROM logs.fluentbit GROUP BY pg_typeof(data);"
 
-:: Langkah 2.3 — Tunjukkan struktur 1 record JSONB secara rapi (untuk menunjuk letak container_name, source, dan log)
-docker compose exec -T log-db psql -U log_admin -d logdb -c "SELECT id, tag, time, jsonb_pretty(data) FROM logs.fluentbit WHERE tag LIKE 'pmb.%' ORDER BY id DESC LIMIT 1;"
+:: Langkah 2.3 — Tunjukkan struktur 1 record JSONB secara rapi (letak container_name, source, dan log)
+docker compose exec -T log-db psql -U log_admin -d logdb -c "SELECT tag, time, jsonb_pretty(data) FROM logs.fluentbit WHERE tag LIKE 'pmb.%' ORDER BY time DESC LIMIT 1;"
+
+:: Langkah 2.4 (Bonus — contoh record JSON aplikasi yang memuat severity & request_id)
+docker compose exec -T log-db psql -U log_admin -d logdb -c "SELECT tag, time, jsonb_pretty(data) FROM logs.fluentbit WHERE left(ltrim(data->>'log'), 1) = '{' ORDER BY time DESC LIMIT 1;"
+
+:: Langkah 2.5 (Bonus sesuai bab-06-cs.md — cek view logs.recent_logs)
+docker compose exec -T log-db psql -U log_admin -d logdb -c "SELECT * FROM logs.recent_logs LIMIT 5;"
 ```
 
 ### 👁️ Yang Ditunjukkan ke Penguji
@@ -142,17 +152,19 @@ curl.exe -fsS http://127.0.0.1:2020/api/v1/metrics
 ```
 
 ### 👁️ Yang Ditunjukkan ke Penguji
-1. Endpoint `/api/v1/health` mengembalikan **`ok`** (HTTP 200).
-2. Endpoint `/api/v1/metrics` mengembalikan objek JSON dengan dua blok utama:
-   * **`input` (`forward.0`):**
-     * `records` & `bytes`: total jumlah baris dan byte log yang berhasil masuk dari Docker logging driver via port `24224`.
-   * **`output` (`pgsql.0`):**
-     * `proc_records` & `proc_bytes`: jumlah baris dan byte yang **sukses dikirim dan ditulis** ke PostgreSQL (`log-db`).
+1. Endpoint `/api/v1/health` merespons **HTTP `200 OK`** (sesuai kriteria PASS `bab-06-cs.md`: HTTP `2xx`, tanpa error dari `curl -fsS`) berupa JSON metadata versi `{"fluent-bit":{"version":"4.2.8",...}}`. *(Catatan: di `fluent-bit.conf` standar `bab-06-cs.md`, opsi `Health_Check On` tidak diaktifkan sehingga endpoint membalas info versi; jika `Health_Check On` + `HC_Errors_Count` diaktifkan, barulah membalas teks `ok`/`error`).*
+2. Endpoint `/api/v1/metrics` mengembalikan objek JSON dengan blok utama:
+   * **`input` (`forward.0` & `storage_backlog.1`):**
+     * `forward.0.records` & `bytes`: total jumlah baris dan byte log yang berhasil masuk dari Docker logging driver via port `24224`.
+     * `storage_backlog.1.records`: jumlah antrean backlog lama dari buffer disk `/var/log/flb-storage` yang sedang dikirim ulang (`0` = bersih).
+   * **`output` (`pgsql.0` & `stdout.1`):**
+     * `pgsql.0.proc_records` & `proc_bytes`: jumlah baris dan byte yang **sukses dikirim dan ditulis** ke PostgreSQL (`log-db`).
      * `errors`: jumlah kegagalan eksekusi output ke PostgreSQL.
      * `retries`: jumlah kali Fluent Bit menjadwalkan pengiriman ulang chunk.
      * `retried_records`: jumlah baris log yang sempat mengalami pengiriman ulang.
      * `retries_failed`: jumlah chunk yang gagal permanen setelah melampaui batas retry.
      * `dropped_records`: jumlah log yang **hilang/terbuang permanen** (di sistem sehat nilainya harus **`0`**).
+     * `stdout.1`: jalur output kedua di `fluent-bit.conf` yang mencetak salinan JSON ke stdout container Fluent Bit untuk observasi praktikum.
 
 ### 🗣️ Penjelasan Ringkas (Kata-kata Anda)
 > "Fluent Bit menyediakan HTTP monitoring server bawaan pada port `127.0.0.1:2020`. Dengan membandingkan `input.records` terhadap `output.proc_records`, kita bisa memverifikasi kelengkapan pengiriman secara *real-time*. Selama `dropped_records` dan `retries_failed` bernilai `0`, pipeline collector terbukti berjalan tanpa kehilangan data."
@@ -172,21 +184,25 @@ curl.exe -fsS http://127.0.0.1:2020/api/v1/metrics
 
 ---
 
-# TRANSISI 1: Matikan Bab 6 ──► Pindah & Nyalakan Bab 7
+# TRANSISI 1: Matikan Bab 6 ──► Masuk & Nyalakan Bab 7
 
-> ⚠️ **WAJIB DILAKUKAN SEBELUM LANJUT KE BAB 7!** Matikan dulu seluruh container Bab 6 agar port dan memori bersih, lalu masuk ke folder `bab-7`.
+> ⚠️ **Setelah Soal 2 & Soal 6 selesai, matikan dulu seluruh container Bab 6**, baru pindah ke folder `bab-7` dan nyalakan stack Monitoring.
 
 ```cmd
-:: 1. Pastikan masih di folder bab-6, lalu matikan stack Bab 6
+:: 1. Pastikan sedang berada di folder bab-6, lalu MATIKAN seluruh container Bab 6
+cd "C:\Users\Lenovo\Downloads\kuliah pens\FILE TUGAS\Rincian Tugas\SEMESTER 5\Workshop DevOps\new\bab-6"
 docker compose down
 
-:: 2. Pindah ke direktori Bab 7
-cd "..\bab-7"
+:: 2. Cek sebentar bahwa container Bab 6 sudah bersih/mati
+docker ps
 
-:: 3. Nyalakan stack Monitoring Bab 7
+:: 3. Pindah ke direktori Bab 7
+cd "C:\Users\Lenovo\Downloads\kuliah pens\FILE TUGAS\Rincian Tugas\SEMESTER 5\Workshop DevOps\new\bab-7"
+
+:: 4. Nyalakan seluruh service Bab 7 di background
 docker compose up -d
 
-:: 4. Tunggu ±10 detik, lalu pastikan seluruh container Bab 7 berjalan normal
+:: 5. Tunggu ±10-15 detik, lalu pastikan seluruh 6 container Bab 7 berjalan normal
 docker compose ps
 ```
 
@@ -205,7 +221,7 @@ docker compose ps
 docker compose ps
 
 :: Langkah 11.2 — Periksa port yang sedang LISTENING di OS Host Windows
-netstat -ano | findstr "LISTENING" | findstr "9090 3000 8081 9100 5000 5432"
+netstat -ano | findstr "LISTENING" | findstr "9090 3000 5000 8081 9100 5432"
 
 :: Langkah 11.3 — Tunjukkan konfigurasi scrape target internal Prometheus
 type prometheus\prometheus.yml
@@ -214,8 +230,8 @@ type prometheus\prometheus.yml
 
 ### 👁️ Yang Ditunjukkan ke Penguji
 1. Pada `docker compose ps` & `netstat`:
-   * Antarmuka pengguna yang diakses dari host adalah **Prometheus (`:9090`)** dan **Grafana (`:3000`)**.
-   * Jelaskan juga secara kritis: pada `compose.yaml` lab ini port exporter (`9100` node-exporter, `8081` cAdvisor) masih ter-publish ke host untuk kemudahan inspeksi browser saat praktikum, **namun sesuai praktik terbaik keamanan di modul**, seharusnya hanya `127.0.0.1:9090` dan `127.0.0.1:3000` yang dibuka ke host, sedangkan exporter tidak perlu di-publish ke host.
+   * **Hanya port antarmuka lokal** yang dipublikasikan ke host dengan binding `127.0.0.1` (**Prometheus `127.0.0.1:9090`**, **Grafana `127.0.0.1:3000`**, dan aplikasi uji **`127.0.0.1:5000`**).
+   * **`node-exporter` (`9100`), `cadvisor` (`8080`), dan `postgres-db` (`5432`) TIDAK dipublikasikan ke host** (kolom `PORTS` hanya menampilkan port internal container, tanpa mapping host, dan tidak muncul di `netstat` host) — menerapkan prinsip **Least Exposure** persis sesuai `bab-07-cs.md`.
 2. Pada `prometheus\prometheus.yml`:
    * Tunjukkan bahwa Prometheus menjangkau exporter **bukan lewat IP host**, melainkan lewat **Docker internal DNS pada jaringan bridge `monitoring-net`**:
      * `node-exporter:9100`
@@ -254,17 +270,18 @@ docker ps --filter "name=load-generator"
 ```
 
 **Langkah 16.3 — Buka Browser & Amati Selama ±1–2 Menit:**
-Buka **[http://localhost:9090/graph](http://localhost:9090/graph)** (Prometheus Graph) dan jalankan 3 query perbandingan ini (bisa juga buka Grafana **[http://localhost:3000](http://localhost:3000)** login `admin` / `admin123` dan cAdvisor **[http://localhost:8081](http://localhost:8081)**):
+Buka **[http://127.0.0.1:9090/graph](http://127.0.0.1:9090/graph)** (Prometheus Graph) dan jalankan 3 query perbandingan ini (bisa juga buka Grafana **[http://127.0.0.1:3000](http://127.0.0.1:3000)** login `admin` / `admin123`):
 
-1. **CPU Container `load-generator` (satuan core):**
+1. **CPU Container `load-generator` (satuan core — recording rule resmi `bab-07-cs.md` & query mentah):**
    ```promql
-   sum(rate(container_cpu_usage_seconds_total{name=~".*load-generator.*"}[1m]))
+   container:cpu_usage_cores:rate1m{name=~".*load-generator.*"}
    ```
-   *(Catatan: Jika di Docker Desktop WSL2 label `name` tidak muncul karena cgroup v2, pakai `topk(5, rate(container_cpu_usage_seconds_total{id=~"/docker/.*"}[1m]))` untuk melihat container yang melonjak ke `0.50`).*
+   *(Atau query langsung tanpa recording rule: `sum(rate(container_cpu_usage_seconds_total{name=~".*load-generator.*"}[1m]))`. Kamu juga bisa mengecek alert **`ALERTS{alertname="ContainerHighCPU"}`** setelah 1 menit karena `0.50 > 0.30` core. Jika di Docker Desktop WSL2 label `name` tidak muncul karena cgroup v2, pakai `topk(5, rate(container_cpu_usage_seconds_total{id=~"/docker/.*"}[1m]))` untuk melihat container yang melonjak ke `0.50`).*
 2. **CPU Host Keseluruhan (satuan % dari seluruh core):**
    ```promql
    100 - (avg(rate(node_cpu_seconds_total{mode="idle"}[1m])) * 100)
    ```
+   *(Atau memakai recording rule: `instance:node_cpu_utilisation:ratio_rate5m * 100` — catatan: jendela 5m naik lebih pelan daripada 1m).*
 3. **Cek Jumlah Core Host (Denominator):**
    ```promql
    count(node_cpu_seconds_total{mode="idle"})
@@ -301,19 +318,23 @@ docker compose --profile load rm -f load-generator
 
 # TRANSISI 2: Matikan Bab 7 ──► Kembali & Nyalakan Bab 6 (Portal PMB)
 
-> ⚠️ **WAJIB DILAKUKAN SEBELUM LANJUT KE STUDI KASUS PORTAL PMB!** Matikan dulu seluruh container Bab 7 agar tidak ada konflik port/resource, lalu kembali ke folder `bab-6`.
+> ⚠️ **Setelah Soal 11 & Soal 16 selesai, matikan dulu seluruh container Bab 7** (termasuk `load-generator` bila masih tersisa), baru pindah kembali ke folder `bab-6` dan nyalakan stack Portal PMB.
 
 ```cmd
-:: 1. Pastikan masih di folder bab-7, lalu matikan stack Bab 7
-docker compose down
+:: 1. Pastikan sedang berada di folder bab-7, lalu MATIKAN seluruh container Bab 7
+cd "C:\Users\Lenovo\Downloads\kuliah pens\FILE TUGAS\Rincian Tugas\SEMESTER 5\Workshop DevOps\new\bab-7"
+docker compose --profile load down
 
-:: 2. Pindah kembali ke direktori bab-6 (Stack Portal PMB)
-cd "..\bab-6"
+:: 2. Cek sebentar bahwa container Bab 7 sudah bersih/mati
+docker ps
 
-:: 3. Nyalakan kembali stack Portal PMB
+:: 3. Pindah kembali ke direktori bab-6 (Stack Portal PMB)
+cd "C:\Users\Lenovo\Downloads\kuliah pens\FILE TUGAS\Rincian Tugas\SEMESTER 5\Workshop DevOps\new\bab-6"
+
+:: 4. Nyalakan kembali seluruh service Portal PMB
 docker compose up -d
 
-:: 4. Tunggu ±10-15 detik, lalu pastikan seluruh 6 container Up / healthy
+:: 5. Tunggu ±10-15 detik, lalu pastikan seluruh 6 container Up / healthy
 docker compose ps
 ```
 
@@ -338,8 +359,8 @@ docker compose ps
 :: Langkah 22.2 — TANPA membuka kode aplikasi, temukan service PERTAMA yang menghasilkan WARN atau ERROR di log-db
 docker compose exec -T log-db psql -U log_admin -d logdb -c "WITH events AS (SELECT time, (data->>'log')::jsonb AS ev FROM logs.fluentbit WHERE tag LIKE 'pmb.%' AND left(ltrim(data->>'log'),1)='{') SELECT time, ev->>'service' AS service, ev->>'severity' AS severity, ev->>'event' AS event, ev->>'attempt' AS attempt, ev->>'error_code' AS error_code, ev->>'request_id' AS req_id FROM events WHERE ev->>'severity' IN ('WARN','ERROR') ORDER BY time DESC LIMIT 10;"
 
-:: Langkah 22.3 — Rekonstruksi kronologi LENGKAP untuk Request ID insiden (GANTI REQ-XXXX dengan Request ID dari Langkah 22.1!)
-docker compose exec -T log-db psql -U log_admin -d logdb -c "WITH events AS (SELECT time, (data->>'log')::jsonb AS ev FROM logs.fluentbit WHERE tag LIKE 'pmb.%' AND left(ltrim(data->>'log'),1)='{') SELECT time, ev->>'service' AS service, ev->>'severity' AS severity, ev->>'event' AS event, ev->>'attempt' AS attempt, ev->>'error_code' AS error_code FROM events WHERE ev->>'request_id' = 'REQ-XXXX' ORDER BY time ASC;"
+:: Langkah 22.3 — Rekonstruksi kronologi LENGKAP untuk Request ID insiden TERBARU (otomatis, tidak perlu ganti REQ-XXXX)
+docker compose exec -T log-db psql -U log_admin -d logdb -c "WITH events AS (SELECT time, (data->>'log')::jsonb AS ev FROM logs.fluentbit WHERE tag LIKE 'pmb.%' AND left(ltrim(data->>'log'),1)='{'), latest AS (SELECT ev->>'request_id' AS rid FROM events WHERE ev->>'severity'='ERROR' ORDER BY time DESC LIMIT 1) SELECT time, ev->>'service' AS service, ev->>'severity' AS severity, ev->>'event' AS event, ev->>'attempt' AS attempt, ev->>'error_code' AS error_code, ev->>'request_id' AS req_id FROM events, latest WHERE ev->>'request_id' = latest.rid ORDER BY time ASC;"
 
 :: Langkah 22.4 — Buktikan dampaknya pada status transaksi di database operasional (app-db)
 docker compose exec -T app-db psql -U pmb_admin -d pmbdb -c "SELECT public_id, status, attempt, failure_code, request_id, updated_at FROM registrations ORDER BY updated_at DESC LIMIT 3;"

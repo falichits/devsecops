@@ -709,25 +709,18 @@ docker compose up -d
 ## Soal 21: Tahap A — Baseline Transaksi Normal *(Paket A)*
 
 * 💻 **Perintah Demonstrasi:**
-  ```powershell
+  ```cmd
   cd "C:\Users\Lenovo\Downloads\kuliah pens\FILE TUGAS\Rincian Tugas\SEMESTER 5\Workshop DevOps\new\bab-6"
 
-  # 1. Pastikan mode insiden normal ('none') dan jalankan transaksi normal
-  bash ./scripts/set-incident.sh none
-  bash ./scripts/demo-normal.sh
-  ```
-  Catat nilai **`REQ-...`** yang keluar dari terminal (atau ambil `request_id` terbaru dari DB), lalu tampilkan kronologi log & bukti transaksi:
-  ```powershell
-  # 2. Tampilkan kronologi lengkap di Centralized Log (log-db) untuk request_id terbaru
-  docker compose exec log-db psql -U log_admin -d logdb -c "SELECT time, tag, data->>'timestamp' AS event_time, data->>'service' AS service, data->>'event' AS event, data->>'severity' AS sev, data->>'outcome' AS outcome FROM logs.fluentbit WHERE data->>'request_id' = (SELECT request_id FROM dblink_Dummy) ORDER BY time ASC;"
-  ```
-  *(Gunakan query praktis tanpa ketik ulang ID berikut—otomatis mengambil transaksi `VERIFIED` terbaru!)*:
-  ```powershell
-  # 2a. Cek transaksi terbaru di app-db (catat request_id dan status = VERIFIED)
-  docker compose exec app-db psql -U pmb_admin -d pmbdb -c "SELECT request_id, program_code, status, error_code, created_at, updated_at FROM app.registrations ORDER BY created_at DESC LIMIT 3;"
+  :: 1. Pastikan mode insiden normal ('none') dan jalankan transaksi normal
+  "C:\Program Files\Git\bin\bash.exe" ./scripts/set-incident.sh none
+  "C:\Program Files\Git\bin\bash.exe" ./scripts/demo-normal.sh
 
-  # 2b. Tampilkan kronologi log di log-db (ganti REQ-XXXX dengan request_id dari output di atas)
-  docker compose exec log-db psql -U log_admin -d logdb -c "SELECT time AS collector_time, data->>'timestamp' AS event_time, data->>'service' AS service, data->>'event' AS event, data->>'severity' AS severity, data->>'status_code' AS code FROM logs.fluentbit WHERE data->>'request_id' = 'REQ-XXXX' ORDER BY (data->>'timestamp') ASC, id ASC;"
+  :: 2. Cek transaksi terbaru di app-db (status = VERIFIED)
+  docker compose exec -T app-db psql -U pmb_admin -d pmbdb -c "SELECT public_id, status, attempt, failure_code, request_id, updated_at FROM registrations ORDER BY updated_at DESC LIMIT 3;"
+
+  :: 3. Tampilkan kronologi log lengkap di log-db untuk transaksi normal terbaru (otomatis)
+  docker compose exec -T log-db psql -U log_admin -d logdb -c "WITH events AS (SELECT time, (data->>'log')::jsonb AS ev FROM logs.fluentbit WHERE tag LIKE 'pmb.%' AND left(ltrim(data->>'log'),1)='{'), latest AS (SELECT ev->>'request_id' AS rid FROM events WHERE ev->>'event'='verification_completed' ORDER BY time DESC LIMIT 1) SELECT time AS collector_time, ev->>'timestamp' AS event_time, ev->>'service' AS service, ev->>'event' AS event, ev->>'severity' AS severity, ev->>'request_id' AS req_id FROM events, latest WHERE ev->>'request_id' = latest.rid ORDER BY time ASC;"
   ```
 * 👁️ **Yang Ditunjukkan ke Penguji:**
   * Di `app-db` (`app.registrations`), baris transaksi baru berstatus **`VERIFIED`** dengan `error_code` kosong (`NULL`).
@@ -749,19 +742,18 @@ docker compose up -d
 ## Soal 22: Tahap B — Failure Injection Mode `timeout` *(Paket B)*
 
 * 💻 **Perintah Demonstrasi:**
-  ```powershell
-  # 1. Aktifkan failure injection mode 'timeout' dan kirim pendaftaran baru
-  bash ./scripts/set-incident.sh timeout
-  bash ./scripts/demo-incident.sh
+  ```cmd
+  :: 1. Aktifkan failure injection mode 'timeout' dan kirim pendaftaran baru
+  "C:\Program Files\Git\bin\bash.exe" ./scripts/demo-incident.sh
 
-  # 2. TANPA membuka kode aplikasi, cari service pertama yang menghasilkan WARN atau ERROR di log-db
-  docker compose exec log-db psql -U log_admin -d logdb -c "SELECT data->>'timestamp' AS event_time, data->>'service' AS service, data->>'severity' AS sev, data->>'event' AS event, data->>'request_id' AS req_id, data->>'attempt' AS attempt FROM logs.fluentbit WHERE data->>'severity' IN ('WARN', 'ERROR') ORDER BY time DESC LIMIT 15;"
+  :: 2. TANPA membuka kode aplikasi, cari service pertama yang menghasilkan WARN atau ERROR di log-db
+  docker compose exec -T log-db psql -U log_admin -d logdb -c "WITH events AS (SELECT time, (data->>'log')::jsonb AS ev FROM logs.fluentbit WHERE tag LIKE 'pmb.%' AND left(ltrim(data->>'log'),1)='{') SELECT time, ev->>'service' AS service, ev->>'severity' AS severity, ev->>'event' AS event, ev->>'attempt' AS attempt, ev->>'error_code' AS error_code, ev->>'request_id' AS req_id FROM events WHERE ev->>'severity' IN ('WARN','ERROR') ORDER BY time DESC LIMIT 10;"
 
-  # 3. Rekonstruksi urutan lengkap untuk request_id insiden tersebut (ganti REQ-INSIDEN)
-  docker compose exec log-db psql -U log_admin -d logdb -c "SELECT data->>'timestamp' AS event_time, data->>'service' AS service, data->>'severity' AS sev, data->>'event' AS event, data->>'attempt' AS attempt, data->>'duration_ms' AS ms FROM logs.fluentbit WHERE data->>'request_id' = 'REQ-INSIDEN' ORDER BY (data->>'timestamp') ASC, id ASC;"
+  :: 3. Rekonstruksi urutan lengkap untuk Request ID insiden TERBARU (otomatis)
+  docker compose exec -T log-db psql -U log_admin -d logdb -c "WITH events AS (SELECT time, (data->>'log')::jsonb AS ev FROM logs.fluentbit WHERE tag LIKE 'pmb.%' AND left(ltrim(data->>'log'),1)='{'), latest AS (SELECT ev->>'request_id' AS rid FROM events WHERE ev->>'severity'='ERROR' ORDER BY time DESC LIMIT 1) SELECT time, ev->>'service' AS service, ev->>'severity' AS severity, ev->>'event' AS event, ev->>'attempt' AS attempt, ev->>'error_code' AS error_code, ev->>'request_id' AS req_id FROM events, latest WHERE ev->>'request_id' = latest.rid ORDER BY time ASC;"
 
-  # 4. Buktikan dampak akhirnya di database transaksi (app-db) + cek container tetap Up
-  docker compose exec app-db psql -U pmb_admin -d pmbdb -c "SELECT request_id, status, error_code, updated_at FROM app.registrations ORDER BY created_at DESC LIMIT 3;"
+  :: 4. Buktikan dampak akhirnya di database transaksi (app-db) + cek container tetap Up
+  docker compose exec -T app-db psql -U pmb_admin -d pmbdb -c "SELECT public_id, status, attempt, failure_code, request_id, updated_at FROM registrations ORDER BY updated_at DESC LIMIT 3;"
   docker compose ps
   ```
 * 👁️ **Yang Ditunjukkan ke Penguji:**
@@ -786,13 +778,13 @@ docker compose up -d
 ## Soal 23: Tahap C — Recovery dan Transaksi yang Gagal *(Paket C)*
 
 * 💻 **Perintah Demonstrasi:**
-  ```powershell
-  # 1. Kembalikan mode insiden ke normal ('none') dan kirim pendaftaran baru
-  bash ./scripts/set-incident.sh none
-  bash ./scripts/demo-normal.sh
+  ```cmd
+  :: 1. Kembalikan mode insiden ke normal ('none') dan kirim pendaftaran baru
+  "C:\Program Files\Git\bin\bash.exe" ./scripts/set-incident.sh none
+  "C:\Program Files\Git\bin\bash.exe" ./scripts/demo-normal.sh
 
-  # 2. Bandingkan transaksi baru vs transaksi saat insiden di database transaksi (app-db)
-  docker compose exec app-db psql -U pmb_admin -d pmbdb -c "SELECT request_id, status, error_code, created_at, updated_at FROM app.registrations ORDER BY created_at DESC LIMIT 5;"
+  :: 2. Bandingkan transaksi baru vs transaksi saat insiden di database transaksi (app-db)
+  docker compose exec -T app-db psql -U pmb_admin -d pmbdb -c "SELECT public_id, status, attempt, failure_code, request_id, updated_at FROM registrations ORDER BY updated_at DESC LIMIT 5;"
   ```
 * 👁️ **Yang Ditunjukkan ke Penguji:**
   * Transaksi terbaru setelah recovery sukses menjadi **`VERIFIED`**.
@@ -817,27 +809,27 @@ docker compose up -d
 ## Soal 24: Tahap D — Resilience Logging Saat `log-db` Mati *(Paket D)*
 
 * 💻 **Perintah Demonstrasi:**
-  ```powershell
-  # 1. Hentikan database log (app-db tetap hidup!)
+  ```cmd
+  :: 1. Hentikan database log (app-db tetap hidup!)
   docker compose stop log-db
 
-  # 2. Kirim transaksi pendaftaran baru saat log-db mati
-  bash ./scripts/demo-normal.sh
+  :: 2. Kirim transaksi pendaftaran baru saat log-db mati
+  "C:\Program Files\Git\bin\bash.exe" ./scripts/demo-normal.sh
 
-  # 3. Amati retry dan penggunaan filesystem buffer di Fluent Bit
+  :: 3. Amati retry dan penggunaan filesystem buffer di Fluent Bit
   docker compose logs --tail 30 fluent-bit
   curl.exe -fsS http://127.0.0.1:2020/api/v1/metrics
   docker compose exec fluent-bit ls -lh /var/log/flb-storage
 
-  # 4. Nyalakan kembali log-db dan tunggu ~10 detik agar backlog terkuras
+  :: 4. Nyalakan kembali log-db dan tunggu ~10 detik agar backlog terkuras
   docker compose start log-db
-  Start-Sleep -Seconds 10
+  timeout /t 10 /nobreak
 
-  # 5. Buktikan transaksi yang dibuat saat log-db mati tadi KINI MUNCUL di log-db!
-  docker compose exec log-db psql -U log_admin -d logdb -c "SELECT time, data->>'request_id' AS req_id, data->>'service' AS service, data->>'event' AS event FROM logs.fluentbit ORDER BY id DESC LIMIT 10;"
+  :: 5. Buktikan transaksi yang dibuat saat log-db mati tadi KINI MUNCUL di log-db!
+  docker compose exec -T log-db psql -U log_admin -d logdb -c "WITH events AS (SELECT id, time, (data->>'log')::jsonb AS ev FROM logs.fluentbit WHERE tag LIKE 'pmb.%' AND left(ltrim(data->>'log'),1)='{') SELECT time, ev->>'request_id' AS req_id, ev->>'service' AS service, ev->>'event' AS event FROM events ORDER BY id DESC LIMIT 10;"
 
-  # 6. Query deteksi record ganda (duplikasi event pada request_id + event + service + attempt)
-  docker compose exec log-db psql -U log_admin -d logdb -c "SELECT data->>'request_id' AS req_id, data->>'service' AS svc, data->>'event' AS evt, COALESCE(data->>'attempt','0') AS att, COUNT(*) FROM logs.fluentbit WHERE data ? 'request_id' GROUP BY 1,2,3,4 HAVING COUNT(*) > 1;"
+  :: 6. Query deteksi record ganda (duplikasi event pada request_id + service + event + attempt)
+  docker compose exec -T log-db psql -U log_admin -d logdb -c "WITH events AS (SELECT (data->>'log')::jsonb AS ev FROM logs.fluentbit WHERE tag LIKE 'pmb.%' AND left(ltrim(data->>'log'),1)='{') SELECT ev->>'request_id' AS req_id, ev->>'service' AS svc, ev->>'event' AS evt, COALESCE(ev->>'attempt','0') AS att, COUNT(*) FROM events WHERE ev ? 'request_id' GROUP BY 1,2,3,4 HAVING COUNT(*) > 1;"
   ```
 * 👁️ **Yang Ditunjukkan ke Penguji:**
   * Saat `log-db` mati, pendaftaran mahasiswa tetap **berhasil `VERIFIED`** (karena `app-db` terpisah dari `log-db` dan logging bersifat asynchronous—kegagalan sistem log tidak menjatuhkan layanan utama!).
@@ -857,15 +849,16 @@ docker compose up -d
 ## Soal 25: Privasi, Kepercayaan, dan Kesiapan Produksi *(Paket E)*
 
 * 💻 **Perintah Demonstrasi:**
-  ```powershell
-  # 1. Periksa tidak adanya secret, password, token, atau PII (email/nama/NIK) di seluruh tabel log
-  docker compose exec log-db psql -U log_admin -d logdb -c "SELECT COUNT(*) AS temuan_sensitif FROM logs.fluentbit WHERE data::text ~* '(password|passwd|authorization|bearer|secret|@gmail\.com|@pens\.ac\.id|nik|ktp)';"
+  ```cmd
+  :: 1. Periksa tidak adanya secret, password, token, atau PII (email/nama/NIK) di seluruh tabel log
+  docker compose exec -T log-db psql -U log_admin -d logdb -c "SELECT COUNT(*) AS temuan_sensitif FROM logs.fluentbit WHERE data->>'log' ~* '(password|passwd|authorization|bearer|cookie|session[_-]?secret|api[_-]?key|@gmail\.com|@pens\.ac\.id|nik|ktp)';"
 
-  # 2. Tampilkan contoh struktur field sebuah event login/registrasi (hanya memakai user_ref pseudonim, bukan nama/email)
-  docker compose exec log-db psql -U log_admin -d logdb -c "SELECT jsonb_pretty(data) FROM logs.fluentbit WHERE data ? 'request_id' ORDER BY id DESC LIMIT 1;"
+  :: 2. Tampilkan contoh struktur field sebuah event aplikasi (hanya memakai user_ref pseudonim, bukan nama/email)
+  docker compose exec -T log-db psql -U log_admin -d logdb -c "SELECT jsonb_pretty((data->>'log')::jsonb) FROM logs.fluentbit WHERE tag LIKE 'pmb.%' AND left(ltrim(data->>'log'),1)='{' ORDER BY id DESC LIMIT 1;"
 
-  # 3. Buat / tampilkan checksum SHA-256 atas file konfigurasi aktif yang dipakai saat pengujian
-  Get-FileHash compose.yaml, fluent-bit\fluent-bit.conf -Algorithm SHA256 | Format-Table Hash, Path -AutoSize
+  :: 3. Buat / tampilkan checksum SHA-256 atas file konfigurasi aktif yang dipakai saat pengujian
+  certutil -hashfile compose.yaml SHA256
+  certutil -hashfile fluent-bit\fluent-bit.conf SHA256
   ```
 * 👁️ **Yang Ditunjukkan ke Penguji:**
   * Hasil pencarian regex sensitif di `logs.fluentbit` adalah **`0`**.

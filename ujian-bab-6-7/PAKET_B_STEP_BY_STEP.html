@@ -5,160 +5,36 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Panduan Step-by-Step Paket B — Ujian Praktik DevSecOps</title>
 <style>
-  :root {
-    --bg: #f8fafc;
-    --surface: #ffffff;
-    --border: #e2e8f0;
-    --text: #0f172a;
-    --accent: #1d4ed8;
-    --accent-soft: #eff6ff;
-    --warn-soft: #fff7ed;
-    --warn-border: #ea580c;
-  }
-  * { box-sizing: border-box; }
-  html { scroll-behavior: smooth; }
-  body {
-    font-family: 'Plus Jakarta Sans', 'Segoe UI', system-ui, -apple-system, sans-serif;
-    line-height: 1.65;
-    color: var(--text);
-    background: var(--bg);
-    margin: 0;
-    padding: 0;
-  }
-  .topbar {
-    position: sticky;
-    top: 0;
-    z-index: 50;
-    background: rgba(15, 23, 42, 0.96);
-    backdrop-filter: blur(8px);
-    color: #fff;
-    padding: 10px 20px;
-    border-bottom: 1px solid #334155;
-    display: flex;
-    flex-wrap: wrap;
-    gap: 8px;
-    align-items: center;
-    justify-content: space-between;
-  }
-  .topbar-title { font-weight: 700; font-size: 14px; }
-  .nav-links { display: flex; flex-wrap: wrap; gap: 6px; }
-  .nav-links a {
-    color: #e2e8f0;
-    text-decoration: none;
-    background: #1e293b;
-    border: 1px solid #475569;
-    border-radius: 6px;
-    padding: 4px 9px;
-    font-size: 12px;
-    font-weight: 600;
-  }
-  .nav-links a:hover { background: #2563eb; border-color: #60a5fa; color: #fff; }
-  .nav-links a.trans { background: #431407; border-color: #c2410c; color: #fed7aa; }
-  .nav-links a.trans:hover { background: #ea580c; color: #fff; }
-  .container {
-    max-width: 980px;
-    margin: 24px auto 60px;
-    background: var(--surface);
-    padding: 36px 42px;
-    border-radius: 12px;
-    border: 1px solid var(--border);
-    box-shadow: 0 4px 16px rgba(15, 23, 42, 0.05);
-  }
-  h1 {
-    font-size: 22px;
-    margin-top: 34px;
-    padding: 10px 14px;
-    background: #0f172a;
-    color: #f8fafc;
-    border-radius: 8px;
-    scroll-margin-top: 70px;
-  }
-  h1:first-of-type {
-    margin-top: 0;
-    background: transparent;
-    color: #0f172a;
-    padding: 0 0 12px 0;
-    border-bottom: 3px solid var(--accent);
-    border-radius: 0;
-    font-size: 24px;
-  }
-  h2 {
-    font-size: 18px;
-    margin-top: 28px;
-    padding: 9px 14px;
-    background: var(--accent-soft);
-    border-left: 4px solid var(--accent);
-    border-radius: 0 8px 8px 0;
-    color: #1e3a8a;
-    scroll-margin-top: 70px;
-  }
-  h3 { font-size: 15.5px; color: #0369a1; margin-top: 20px; }
-  table {
-    width: 100%;
-    border-collapse: collapse;
-    margin: 16px 0;
-    font-size: 13.5px;
-  }
-  th, td {
-    border: 1px solid #cbd5e1;
-    padding: 9px 12px;
-    text-align: left;
-    vertical-align: top;
-  }
-  th { background: #f1f5f9; font-weight: 700; }
-  tr:nth-child(even) td { background: #f8fafc; }
-  code {
-    font-family: 'JetBrains Mono', Consolas, 'Courier New', monospace;
-    background: #f1f5f9;
-    color: #b91c1c;
-    padding: 2px 6px;
-    border-radius: 4px;
-    font-size: 12.8px;
-    border: 1px solid #e2e8f0;
-  }
-  .code-wrap { position: relative; margin: 10px 0 14px; }
-  pre {
-    background: #0f172a;
-    color: #e2e8f0;
-    padding: 14px 16px;
-    border-radius: 8px;
-    overflow-x: auto;
-    margin: 0;
-  }
-  pre code {
-    background: transparent;
-    color: #7dd3fc;
-    border: none;
-    padding: 0;
-    font-size: 12.8px;
-  }
-  .copy-btn {
-    position: absolute;
-    top: 8px;
-    right: 8px;
-    background: #1e293b;
-    color: #cbd5e1;
-    border: 1px solid #475569;
-    border-radius: 5px;
-    padding: 3px 8px;
-    font-size: 11px;
-    cursor: pointer;
-  }
-  .copy-btn:hover { background: #2563eb; color: #fff; border-color: #60a5fa; }
-  blockquote {
-    margin: 12px 0;
-    padding: 11px 16px;
-    background: #f0fdf4;
-    border-left: 4px solid #16a34a;
-    border-radius: 0 8px 8px 0;
-    color: #14532d;
-  }
-  ul, ol { padding-left: 22px; }
-  li { margin-bottom: 6px; }
-  hr { border: none; border-top: 1px solid var(--border); margin: 28px 0; }
-  @media (max-width: 720px) {
-    .container { padding: 20px 16px; margin: 12px; }
-  }
+  :root { --bg:#f8fafc; --surface:#fff; --border:#e2e8f0; --text:#0f172a; --accent:#1d4ed8; --accent-soft:#eff6ff; }
+  * { box-sizing:border-box; }
+  html { scroll-behavior:smooth; }
+  body { font-family:'Plus Jakarta Sans','Segoe UI',system-ui,sans-serif; line-height:1.65; color:var(--text); background:var(--bg); margin:0; }
+  .topbar { position:sticky; top:0; z-index:50; background:rgba(15,23,42,.96); backdrop-filter:blur(8px); color:#fff; padding:10px 20px; border-bottom:1px solid #334155; display:flex; flex-wrap:wrap; gap:8px; align-items:center; justify-content:space-between; }
+  .topbar-title { font-weight:700; font-size:14px; }
+  .nav-links { display:flex; flex-wrap:wrap; gap:6px; }
+  .nav-links a { color:#e2e8f0; text-decoration:none; background:#1e293b; border:1px solid #475569; border-radius:6px; padding:4px 9px; font-size:12px; font-weight:600; }
+  .nav-links a:hover { background:#2563eb; border-color:#60a5fa; color:#fff; }
+  .nav-links a.trans { background:#431407; border-color:#c2410c; color:#fed7aa; }
+  .nav-links a.trans:hover { background:#ea580c; color:#fff; }
+  .container { max-width:980px; margin:24px auto 60px; background:var(--surface); padding:36px 42px; border-radius:12px; border:1px solid var(--border); box-shadow:0 4px 16px rgba(15,23,42,.05); }
+  h1 { font-size:22px; margin-top:34px; padding:10px 14px; background:#0f172a; color:#f8fafc; border-radius:8px; scroll-margin-top:70px; }
+  h1:first-of-type { margin-top:0; background:transparent; color:#0f172a; padding:0 0 12px 0; border-bottom:3px solid var(--accent); border-radius:0; font-size:24px; }
+  h2 { font-size:18px; margin-top:28px; padding:9px 14px; background:var(--accent-soft); border-left:4px solid var(--accent); border-radius:0 8px 8px 0; color:#1e3a8a; scroll-margin-top:70px; }
+  h3 { font-size:15.5px; color:#0369a1; margin-top:20px; }
+  table { width:100%; border-collapse:collapse; margin:16px 0; font-size:13.5px; }
+  th, td { border:1px solid #cbd5e1; padding:9px 12px; text-align:left; vertical-align:top; }
+  th { background:#f1f5f9; font-weight:700; }
+  tr:nth-child(even) td { background:#f8fafc; }
+  code { font-family:'JetBrains Mono',Consolas,monospace; background:#f1f5f9; color:#b91c1c; padding:2px 6px; border-radius:4px; font-size:12.8px; border:1px solid #e2e8f0; }
+  .code-wrap { position:relative; margin:10px 0 14px; }
+  pre { background:#0f172a; color:#e2e8f0; padding:14px 16px; border-radius:8px; overflow-x:auto; margin:0; }
+  pre code { background:transparent; color:#7dd3fc; border:none; padding:0; font-size:12.8px; }
+  .copy-btn { position:absolute; top:8px; right:8px; background:#1e293b; color:#cbd5e1; border:1px solid #475569; border-radius:5px; padding:3px 8px; font-size:11px; cursor:pointer; }
+  .copy-btn:hover { background:#2563eb; color:#fff; border-color:#60a5fa; }
+  blockquote { margin:12px 0; padding:11px 16px; background:#f0fdf4; border-left:4px solid #16a34a; border-radius:0 8px 8px 0; color:#14532d; }
+  ul, ol { padding-left:22px; }
+  li { margin-bottom:6px; }
+  hr { border:none; border-top:1px solid var(--border); margin:28px 0; }
 </style>
 </head>
 <body>
@@ -176,8 +52,7 @@
       <a href="#tahap-4-penutup-merapikan-lingkungan-setelah-selesai-sesi">Cleanup</a>
     </div>
   </div>
-  <div class="container">
-<h1 id="panduan-step-by-step-lengkap-paket-b-ujian-praktik-devsecops">PANDUAN STEP-BY-STEP LENGKAP — PAKET B (UJIAN PRAKTIK DEVSECOPS)</h1>
+  <div class="container"><h1 id="panduan-step-by-step-lengkap-paket-b-ujian-praktik-devsecops">PANDUAN STEP-BY-STEP LENGKAP — PAKET B (UJIAN PRAKTIK DEVSECOPS)</h1>
 <p><strong>Cakupan Paket B (5 Soal • ±25 Menit):</strong>
 * <strong>Bab 6 (Centralized Logging):</strong> Soal <strong>2</strong> (Verifikasi Record &amp; JSONB) &amp; Soal <strong>6</strong> (Monitoring Collector)
 * <strong>Bab 7 (Monitoring Resource):</strong> Soal <strong>11</strong> (Arsitektur &amp; Exposure Stack) &amp; Soal <strong>16</strong> (Load Test &amp; Denominator CPU)
@@ -215,10 +90,14 @@ cd &quot;C:\Users\Lenovo\Downloads\kuliah pens\FILE TUGAS\Rincian Tugas\SEMESTER
 docker compose down
 
 :: 2. Matikan Bab 7 (agar bersih sebelum mulai dari Bab 6)
-cd &quot;..\bab-7&quot;
+cd &quot;C:\Users\Lenovo\Downloads\kuliah pens\FILE TUGAS\Rincian Tugas\SEMESTER 5\Workshop DevOps\new\bab-7&quot;
+docker compose --profile load down
+
+:: 3. Matikan Bab 6 (jika sebelumnya sempat menyala, agar mulai benar-benar bersih)
+cd &quot;C:\Users\Lenovo\Downloads\kuliah pens\FILE TUGAS\Rincian Tugas\SEMESTER 5\Workshop DevOps\new\bab-6&quot;
 docker compose down
 
-:: 3. Cek bahwa tidak ada container yang tersisa
+:: 4. Pastikan tidak ada container yang masih berjalan
 docker ps
 </code></pre>
 <hr />
@@ -243,8 +122,14 @@ docker compose exec -T log-db psql -U log_admin -d logdb -c &quot;SELECT tag, co
 :: Langkah 2.2 — Buktikan tipe data kolom 'data' adalah JSONB
 docker compose exec -T log-db psql -U log_admin -d logdb -c &quot;SELECT pg_typeof(data), count(*) FROM logs.fluentbit GROUP BY pg_typeof(data);&quot;
 
-:: Langkah 2.3 — Tunjukkan struktur 1 record JSONB secara rapi (untuk menunjuk letak container_name, source, dan log)
-docker compose exec -T log-db psql -U log_admin -d logdb -c &quot;SELECT id, tag, time, jsonb_pretty(data) FROM logs.fluentbit WHERE tag LIKE 'pmb.%' ORDER BY id DESC LIMIT 1;&quot;
+:: Langkah 2.3 — Tunjukkan struktur 1 record JSONB secara rapi (letak container_name, source, dan log)
+docker compose exec -T log-db psql -U log_admin -d logdb -c &quot;SELECT tag, time, jsonb_pretty(data) FROM logs.fluentbit WHERE tag LIKE 'pmb.%' ORDER BY time DESC LIMIT 1;&quot;
+
+:: Langkah 2.4 (Bonus — contoh record JSON aplikasi yang memuat severity &amp; request_id)
+docker compose exec -T log-db psql -U log_admin -d logdb -c &quot;SELECT tag, time, jsonb_pretty(data) FROM logs.fluentbit WHERE left(ltrim(data-&gt;&gt;'log'), 1) = '{' ORDER BY time DESC LIMIT 1;&quot;
+
+:: Langkah 2.5 (Bonus sesuai bab-06-cs.md — cek view logs.recent_logs)
+docker compose exec -T log-db psql -U log_admin -d logdb -c &quot;SELECT * FROM logs.recent_logs LIMIT 5;&quot;
 </code></pre>
 <h3 id="yang-ditunjukkan-ke-penguji">👁️ Yang Ditunjukkan ke Penguji</h3>
 <ol>
@@ -297,19 +182,21 @@ curl.exe -fsS http://127.0.0.1:2020/api/v1/metrics
 </code></pre>
 <h3 id="yang-ditunjukkan-ke-penguji_1">👁️ Yang Ditunjukkan ke Penguji</h3>
 <ol>
-<li>Endpoint <code>/api/v1/health</code> mengembalikan <strong><code>ok</code></strong> (HTTP 200).</li>
-<li>Endpoint <code>/api/v1/metrics</code> mengembalikan objek JSON dengan dua blok utama:</li>
-<li><strong><code>input</code> (<code>forward.0</code>):</strong><ul>
-<li><code>records</code> &amp; <code>bytes</code>: total jumlah baris dan byte log yang berhasil masuk dari Docker logging driver via port <code>24224</code>.</li>
+<li>Endpoint <code>/api/v1/health</code> merespons <strong>HTTP <code>200 OK</code></strong> (sesuai kriteria PASS <code>bab-06-cs.md</code>: HTTP <code>2xx</code>, tanpa error dari <code>curl -fsS</code>) berupa JSON metadata versi <code>{"fluent-bit":{"version":"4.2.8",...}}</code>. <em>(Catatan: di <code>fluent-bit.conf</code> standar <code>bab-06-cs.md</code>, opsi <code>Health_Check On</code> tidak diaktifkan sehingga endpoint membalas info versi; jika <code>Health_Check On</code> + <code>HC_Errors_Count</code> diaktifkan, barulah membalas teks <code>ok</code>/<code>error</code>).</em></li>
+<li>Endpoint <code>/api/v1/metrics</code> mengembalikan objek JSON dengan blok utama:</li>
+<li><strong><code>input</code> (<code>forward.0</code> &amp; <code>storage_backlog.1</code>):</strong><ul>
+<li><code>forward.0.records</code> &amp; <code>bytes</code>: total jumlah baris dan byte log yang berhasil masuk dari Docker logging driver via port <code>24224</code>.</li>
+<li><code>storage_backlog.1.records</code>: jumlah antrean backlog lama dari buffer disk <code>/var/log/flb-storage</code> yang sedang dikirim ulang (<code>0</code> = bersih).</li>
 </ul>
 </li>
-<li><strong><code>output</code> (<code>pgsql.0</code>):</strong><ul>
-<li><code>proc_records</code> &amp; <code>proc_bytes</code>: jumlah baris dan byte yang <strong>sukses dikirim dan ditulis</strong> ke PostgreSQL (<code>log-db</code>).</li>
+<li><strong><code>output</code> (<code>pgsql.0</code> &amp; <code>stdout.1</code>):</strong><ul>
+<li><code>pgsql.0.proc_records</code> &amp; <code>proc_bytes</code>: jumlah baris dan byte yang <strong>sukses dikirim dan ditulis</strong> ke PostgreSQL (<code>log-db</code>).</li>
 <li><code>errors</code>: jumlah kegagalan eksekusi output ke PostgreSQL.</li>
 <li><code>retries</code>: jumlah kali Fluent Bit menjadwalkan pengiriman ulang chunk.</li>
 <li><code>retried_records</code>: jumlah baris log yang sempat mengalami pengiriman ulang.</li>
 <li><code>retries_failed</code>: jumlah chunk yang gagal permanen setelah melampaui batas retry.</li>
 <li><code>dropped_records</code>: jumlah log yang <strong>hilang/terbuang permanen</strong> (di sistem sehat nilainya harus <strong><code>0</code></strong>).</li>
+<li><code>stdout.1</code>: jalur output kedua di <code>fluent-bit.conf</code> yang mencetak salinan JSON ke stdout container Fluent Bit untuk observasi praktikum.</li>
 </ul>
 </li>
 </ol>
@@ -333,20 +220,24 @@ curl.exe -fsS http://127.0.0.1:2020/api/v1/metrics
 <li>Bisa, Fluent Bit menyediakan endpoint format Prometheus native di <code>http://fluent-bit:2020/api/v1/metrics/prometheus</code>.</li>
 </ol>
 <hr />
-<h1 id="transisi-1-matikan-bab-6-pindah-nyalakan-bab-7">TRANSISI 1: Matikan Bab 6 ──► Pindah &amp; Nyalakan Bab 7</h1>
+<h1 id="transisi-1-matikan-bab-6-masuk-nyalakan-bab-7">TRANSISI 1: Matikan Bab 6 ──► Masuk &amp; Nyalakan Bab 7</h1>
 <blockquote>
-<p>⚠️ <strong>WAJIB DILAKUKAN SEBELUM LANJUT KE BAB 7!</strong> Matikan dulu seluruh container Bab 6 agar port dan memori bersih, lalu masuk ke folder <code>bab-7</code>.</p>
+<p>⚠️ <strong>Setelah Soal 2 &amp; Soal 6 selesai, matikan dulu seluruh container Bab 6</strong>, baru pindah ke folder <code>bab-7</code> dan nyalakan stack Monitoring.</p>
 </blockquote>
-<pre><code class="language-cmd">:: 1. Pastikan masih di folder bab-6, lalu matikan stack Bab 6
+<pre><code class="language-cmd">:: 1. Pastikan sedang berada di folder bab-6, lalu MATIKAN seluruh container Bab 6
+cd &quot;C:\Users\Lenovo\Downloads\kuliah pens\FILE TUGAS\Rincian Tugas\SEMESTER 5\Workshop DevOps\new\bab-6&quot;
 docker compose down
 
-:: 2. Pindah ke direktori Bab 7
-cd &quot;..\bab-7&quot;
+:: 2. Cek sebentar bahwa container Bab 6 sudah bersih/mati
+docker ps
 
-:: 3. Nyalakan stack Monitoring Bab 7
+:: 3. Pindah ke direktori Bab 7
+cd &quot;C:\Users\Lenovo\Downloads\kuliah pens\FILE TUGAS\Rincian Tugas\SEMESTER 5\Workshop DevOps\new\bab-7&quot;
+
+:: 4. Nyalakan seluruh service Bab 7 di background
 docker compose up -d
 
-:: 4. Tunggu ±10 detik, lalu pastikan seluruh container Bab 7 berjalan normal
+:: 5. Tunggu ±10-15 detik, lalu pastikan seluruh 6 container Bab 7 berjalan normal
 docker compose ps
 </code></pre>
 <p><strong>Pastikan 6 container ini tampil aktif:</strong> <code>prometheus</code>, <code>grafana</code>, <code>node-exporter</code>, <code>cadvisor (healthy)</code>, <code>postgres-db (healthy)</code>, dan <code>flask-app</code>.</p>
@@ -358,7 +249,7 @@ docker compose ps
 docker compose ps
 
 :: Langkah 11.2 — Periksa port yang sedang LISTENING di OS Host Windows
-netstat -ano | findstr &quot;LISTENING&quot; | findstr &quot;9090 3000 8081 9100 5000 5432&quot;
+netstat -ano | findstr &quot;LISTENING&quot; | findstr &quot;9090 3000 5000 8081 9100 5432&quot;
 
 :: Langkah 11.3 — Tunjukkan konfigurasi scrape target internal Prometheus
 type prometheus\prometheus.yml
@@ -367,8 +258,8 @@ type prometheus\prometheus.yml
 <h3 id="yang-ditunjukkan-ke-penguji_2">👁️ Yang Ditunjukkan ke Penguji</h3>
 <ol>
 <li>Pada <code>docker compose ps</code> &amp; <code>netstat</code>:</li>
-<li>Antarmuka pengguna yang diakses dari host adalah <strong>Prometheus (<code>:9090</code>)</strong> dan <strong>Grafana (<code>:3000</code>)</strong>.</li>
-<li>Jelaskan juga secara kritis: pada <code>compose.yaml</code> lab ini port exporter (<code>9100</code> node-exporter, <code>8081</code> cAdvisor) masih ter-publish ke host untuk kemudahan inspeksi browser saat praktikum, <strong>namun sesuai praktik terbaik keamanan di modul</strong>, seharusnya hanya <code>127.0.0.1:9090</code> dan <code>127.0.0.1:3000</code> yang dibuka ke host, sedangkan exporter tidak perlu di-publish ke host.</li>
+<li><strong>Hanya port antarmuka lokal</strong> yang dipublikasikan ke host dengan binding <code>127.0.0.1</code> (<strong>Prometheus <code>127.0.0.1:9090</code></strong>, <strong>Grafana <code>127.0.0.1:3000</code></strong>, dan aplikasi uji <strong><code>127.0.0.1:5000</code></strong>).</li>
+<li><strong><code>node-exporter</code> (<code>9100</code>), <code>cadvisor</code> (<code>8080</code>), dan <code>postgres-db</code> (<code>5432</code>) TIDAK dipublikasikan ke host</strong> (kolom <code>PORTS</code> hanya menampilkan port internal container, tanpa mapping host, dan tidak muncul di <code>netstat</code> host) — menerapkan prinsip <strong>Least Exposure</strong> persis sesuai <code>bab-07-cs.md</code>.</li>
 <li>Pada <code>prometheus\prometheus.yml</code>:</li>
 <li>Tunjukkan bahwa Prometheus menjangkau exporter <strong>bukan lewat IP host</strong>, melainkan lewat <strong>Docker internal DNS pada jaringan bridge <code>monitoring-net</code></strong>:<ul>
 <li><code>node-exporter:9100</code></li>
@@ -407,15 +298,16 @@ docker compose --profile load up -d load-generator
 docker ps --filter &quot;name=load-generator&quot;
 </code></pre>
 <p><strong>Langkah 16.3 — Buka Browser &amp; Amati Selama ±1–2 Menit:</strong>
-Buka <strong><a href="http://localhost:9090/graph">http://localhost:9090/graph</a></strong> (Prometheus Graph) dan jalankan 3 query perbandingan ini (bisa juga buka Grafana <strong><a href="http://localhost:3000">http://localhost:3000</a></strong> login <code>admin</code> / <code>admin123</code> dan cAdvisor <strong><a href="http://localhost:8081">http://localhost:8081</a></strong>):</p>
+Buka <strong><a href="http://127.0.0.1:9090/graph">http://127.0.0.1:9090/graph</a></strong> (Prometheus Graph) dan jalankan 3 query perbandingan ini (bisa juga buka Grafana <strong><a href="http://127.0.0.1:3000">http://127.0.0.1:3000</a></strong> login <code>admin</code> / <code>admin123</code>):</p>
 <ol>
-<li><strong>CPU Container <code>load-generator</code> (satuan core):</strong>
+<li><strong>CPU Container <code>load-generator</code> (satuan core — recording rule resmi <code>bab-07-cs.md</code> &amp; query mentah):</strong>
    <code>promql
-   sum(rate(container_cpu_usage_seconds_total{name=~".*load-generator.*"}[1m]))</code>
-   <em>(Catatan: Jika di Docker Desktop WSL2 label <code>name</code> tidak muncul karena cgroup v2, pakai <code>topk(5, rate(container_cpu_usage_seconds_total{id=~"/docker/.*"}[1m]))</code> untuk melihat container yang melonjak ke <code>0.50</code>).</em></li>
+   container:cpu_usage_cores:rate1m{name=~".*load-generator.*"}</code>
+   <em>(Atau query langsung tanpa recording rule: <code>sum(rate(container_cpu_usage_seconds_total{name=~".*load-generator.*"}[1m]))</code>. Kamu juga bisa mengecek alert <strong><code>ALERTS{alertname="ContainerHighCPU"}</code></strong> setelah 1 menit karena <code>0.50 &gt; 0.30</code> core. Jika di Docker Desktop WSL2 label <code>name</code> tidak muncul karena cgroup v2, pakai <code>topk(5, rate(container_cpu_usage_seconds_total{id=~"/docker/.*"}[1m]))</code> untuk melihat container yang melonjak ke <code>0.50</code>).</em></li>
 <li><strong>CPU Host Keseluruhan (satuan % dari seluruh core):</strong>
    <code>promql
-   100 - (avg(rate(node_cpu_seconds_total{mode="idle"}[1m])) * 100)</code></li>
+   100 - (avg(rate(node_cpu_seconds_total{mode="idle"}[1m])) * 100)</code>
+   <em>(Atau memakai recording rule: <code>instance:node_cpu_utilisation:ratio_rate5m * 100</code> — catatan: jendela 5m naik lebih pelan daripada 1m).</em></li>
 <li><strong>Cek Jumlah Core Host (Denominator):</strong>
    <code>promql
    count(node_cpu_seconds_total{mode="idle"})</code></li>
@@ -452,18 +344,22 @@ docker compose --profile load rm -f load-generator
 <hr />
 <h1 id="transisi-2-matikan-bab-7-kembali-nyalakan-bab-6-portal-pmb">TRANSISI 2: Matikan Bab 7 ──► Kembali &amp; Nyalakan Bab 6 (Portal PMB)</h1>
 <blockquote>
-<p>⚠️ <strong>WAJIB DILAKUKAN SEBELUM LANJUT KE STUDI KASUS PORTAL PMB!</strong> Matikan dulu seluruh container Bab 7 agar tidak ada konflik port/resource, lalu kembali ke folder <code>bab-6</code>.</p>
+<p>⚠️ <strong>Setelah Soal 11 &amp; Soal 16 selesai, matikan dulu seluruh container Bab 7</strong> (termasuk <code>load-generator</code> bila masih tersisa), baru pindah kembali ke folder <code>bab-6</code> dan nyalakan stack Portal PMB.</p>
 </blockquote>
-<pre><code class="language-cmd">:: 1. Pastikan masih di folder bab-7, lalu matikan stack Bab 7
-docker compose down
+<pre><code class="language-cmd">:: 1. Pastikan sedang berada di folder bab-7, lalu MATIKAN seluruh container Bab 7
+cd &quot;C:\Users\Lenovo\Downloads\kuliah pens\FILE TUGAS\Rincian Tugas\SEMESTER 5\Workshop DevOps\new\bab-7&quot;
+docker compose --profile load down
 
-:: 2. Pindah kembali ke direktori bab-6 (Stack Portal PMB)
-cd &quot;..\bab-6&quot;
+:: 2. Cek sebentar bahwa container Bab 7 sudah bersih/mati
+docker ps
 
-:: 3. Nyalakan kembali stack Portal PMB
+:: 3. Pindah kembali ke direktori bab-6 (Stack Portal PMB)
+cd &quot;C:\Users\Lenovo\Downloads\kuliah pens\FILE TUGAS\Rincian Tugas\SEMESTER 5\Workshop DevOps\new\bab-6&quot;
+
+:: 4. Nyalakan kembali seluruh service Portal PMB
 docker compose up -d
 
-:: 4. Tunggu ±10-15 detik, lalu pastikan seluruh 6 container Up / healthy
+:: 5. Tunggu ±10-15 detik, lalu pastikan seluruh 6 container Up / healthy
 docker compose ps
 </code></pre>
 <hr />
@@ -479,8 +375,8 @@ docker compose ps
 <pre><code class="language-cmd">:: Langkah 22.2 — TANPA membuka kode aplikasi, temukan service PERTAMA yang menghasilkan WARN atau ERROR di log-db
 docker compose exec -T log-db psql -U log_admin -d logdb -c &quot;WITH events AS (SELECT time, (data-&gt;&gt;'log')::jsonb AS ev FROM logs.fluentbit WHERE tag LIKE 'pmb.%' AND left(ltrim(data-&gt;&gt;'log'),1)='{') SELECT time, ev-&gt;&gt;'service' AS service, ev-&gt;&gt;'severity' AS severity, ev-&gt;&gt;'event' AS event, ev-&gt;&gt;'attempt' AS attempt, ev-&gt;&gt;'error_code' AS error_code, ev-&gt;&gt;'request_id' AS req_id FROM events WHERE ev-&gt;&gt;'severity' IN ('WARN','ERROR') ORDER BY time DESC LIMIT 10;&quot;
 
-:: Langkah 22.3 — Rekonstruksi kronologi LENGKAP untuk Request ID insiden (GANTI REQ-XXXX dengan Request ID dari Langkah 22.1!)
-docker compose exec -T log-db psql -U log_admin -d logdb -c &quot;WITH events AS (SELECT time, (data-&gt;&gt;'log')::jsonb AS ev FROM logs.fluentbit WHERE tag LIKE 'pmb.%' AND left(ltrim(data-&gt;&gt;'log'),1)='{') SELECT time, ev-&gt;&gt;'service' AS service, ev-&gt;&gt;'severity' AS severity, ev-&gt;&gt;'event' AS event, ev-&gt;&gt;'attempt' AS attempt, ev-&gt;&gt;'error_code' AS error_code FROM events WHERE ev-&gt;&gt;'request_id' = 'REQ-XXXX' ORDER BY time ASC;&quot;
+:: Langkah 22.3 — Rekonstruksi kronologi LENGKAP untuk Request ID insiden TERBARU (otomatis, tidak perlu ganti REQ-XXXX)
+docker compose exec -T log-db psql -U log_admin -d logdb -c &quot;WITH events AS (SELECT time, (data-&gt;&gt;'log')::jsonb AS ev FROM logs.fluentbit WHERE tag LIKE 'pmb.%' AND left(ltrim(data-&gt;&gt;'log'),1)='{'), latest AS (SELECT ev-&gt;&gt;'request_id' AS rid FROM events WHERE ev-&gt;&gt;'severity'='ERROR' ORDER BY time DESC LIMIT 1) SELECT time, ev-&gt;&gt;'service' AS service, ev-&gt;&gt;'severity' AS severity, ev-&gt;&gt;'event' AS event, ev-&gt;&gt;'attempt' AS attempt, ev-&gt;&gt;'error_code' AS error_code, ev-&gt;&gt;'request_id' AS req_id FROM events, latest WHERE ev-&gt;&gt;'request_id' = latest.rid ORDER BY time ASC;&quot;
 
 :: Langkah 22.4 — Buktikan dampaknya pada status transaksi di database operasional (app-db)
 docker compose exec -T app-db psql -U pmb_admin -d pmbdb -c &quot;SELECT public_id, status, attempt, failure_code, request_id, updated_at FROM registrations ORDER BY updated_at DESC LIMIT 3;&quot;
@@ -573,23 +469,13 @@ docker compose down
 <td style="text-align: left;">Error pertama: <strong><code>verification-worker</code></strong> (<code>started</code> -&gt; <code>retry 1..3</code> -&gt; <code>dependency_timeout</code>). Status DB: <strong><code>FAILED</code> (<code>VERIFY-TIMEOUT</code>)</strong>. Container <code>Up</code> $\neq$ fungsi bisnis sehat.</td>
 </tr>
 </tbody>
-</table>
-  </div>
+</table></div>
   <script>
     document.querySelectorAll('pre').forEach(pre => {
-      const wrap = document.createElement('div');
-      wrap.className = 'code-wrap';
-      pre.parentNode.insertBefore(wrap, pre);
-      wrap.appendChild(pre);
-      const btn = document.createElement('button');
-      btn.className = 'copy-btn';
-      btn.textContent = 'Copy';
-      btn.onclick = () => {
-        navigator.clipboard.writeText(pre.innerText).then(() => {
-          btn.textContent = 'Copied!';
-          setTimeout(() => btn.textContent = 'Copy', 1500);
-        });
-      };
+      const wrap = document.createElement('div'); wrap.className = 'code-wrap';
+      pre.parentNode.insertBefore(wrap, pre); wrap.appendChild(pre);
+      const btn = document.createElement('button'); btn.className = 'copy-btn'; btn.textContent = 'Copy';
+      btn.onclick = () => navigator.clipboard.writeText(pre.innerText).then(() => { btn.textContent='Copied!'; setTimeout(()=>btn.textContent='Copy',1500); });
       wrap.appendChild(btn);
     });
   </script>
